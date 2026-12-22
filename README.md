@@ -51,9 +51,15 @@ The app reads the CSV files in `data/`, so it needs no database. To use your own
 | Tyres and stints | Tyre degradation, stint length and compound use since 2019, by driver, Grand Prix and year |
 | Race detail | Drill-through page: classification and tyre strategy for one race |
 
-![Season page](preview/season.png)
+These four are screenshots from Power BI Desktop, taken on 22 December 2026:
 
-The images in `preview/` are drawn by a script from the project files. They are not Power BI screenshots, and Power BI's own rendering will differ in detail.
+| Drivers | Poles and grid |
+|---|---|
+| ![Drivers page](screenshots/drivers.png) | ![Poles and grid page](screenshots/poles-and-grid.png) |
+| **Tyres and stints** | **Race detail** |
+| ![Tyres and stints page](screenshots/tyres-and-stints.png) | ![Race detail page](screenshots/race-detail.png) |
+
+The [Season page image](preview/season.png) is drawn by a script from the project files, not a Power BI screenshot.
 
 ### Open the report
 
@@ -110,6 +116,7 @@ The job also updates the data inside the Power BI project, and leaves the report
 - Wins, podiums and poles count Grands Prix only. Championship points include sprints.
 - Points systems changed often, so points per start is not comparable between eras.
 - **Tyre degradation** is an estimate. For each race, a regression separates the effect of tyre age from the steady change in lap time as fuel burns off and the track gains grip. Pit laps, laps under yellow flags or safety cars, and outliers are left out. Teams' own figures use data that is not public.
+- **Degradation does not rank the tyres.** In 2026 the report shows Hard losing 0.050 seconds per lap and Soft 0.037. Much of that gap is about where each tyre was used: half of the Soft laps measured came from races where Hard has no measured stints, such as Las Vegas and Mexico. In the 16 races with both, the figures are 0.051 and 0.053. Since 2019 Soft averages 0.051 and Hard 0.041, but race-by-race comparisons show no reliable difference. Teams also choose tyres and manage pace to suit each track.
 - **Stints** end only when the car changes tyres. The source also starts a new stint at red flags and some restarts when the tyres stay on, so the pipeline joins those back together.
 - Late laps of a stint come only from the drivers who stayed out, so the tyre-age lines often flatten or fall at the end.
 - Tyre data starts in 2019, the first season with the Soft, Medium and Hard names used today.
