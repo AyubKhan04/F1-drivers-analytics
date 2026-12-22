@@ -182,6 +182,18 @@ with accuracy_tab:
 - Form carries over from the previous season, so expect weaker predictions early in a year with new cars or new teams.
 """
     )
+    st.subheader("What was tried to beat the grid")
+    st.markdown(
+        """
+Three additions were compared on 2010 to 2018. Only the best was then tested on 2019 to 2026.
+
+- **Qualifying time gap to the fastest car:** the best of the three, but it did not hold up. In the final test it named 2.01 of 3 podium finishers per race, against 2.03 without it and 2.05 for the first three on the grid. The error in the chances fell by 0.6%, too little to tell apart from luck.
+- **Circuit:** how often the front three on the grid keep their places at each track made no useful difference.
+- **Rain:** almost no difference over 20 wet races, and nobody knows for certain before the start.
+
+So the simpler model stayed. Starting place already carries most of what qualifying says about a race.
+"""
+    )
 
 st.markdown("---")
 st.caption(SOURCES)
