@@ -4,6 +4,8 @@ Formula 1 from 1950 to the latest race, explored in two ways: an interactive Str
 
 **[Open the live app](https://f1-drivers-analytics.streamlit.app/)**
 
+[![A short tour of the app: key findings, driver careers, race stints, teammates, tyre strategy and podium predictions](docs/demo.gif)](https://f1-drivers-analytics.streamlit.app/)
+
 ## Key findings
 
 Calculated from every Grand Prix from 1950 to the end of the 2026 season. The app's first page shows the same findings as charts and recalculates them from the data.
