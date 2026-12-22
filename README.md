@@ -26,6 +26,7 @@ The project began as "F1 Apex Vision Analytics", two Streamlit dashboards on Mon
 - **Key findings** (`findings.py`): the four findings above, with charts
 - **Driver careers** (`proj.py`): titles, points per entry, years active and nationality for every driver, with filters and a single-driver lookup
 - **Race stints and tyres** (`proj2.py`): grid against finish, stint length, tyre compounds, lap pace, temperature and tyre degradation for every race since 2019
+- **Teammates** (`teammates.py`): who finished ahead in qualifying and races since 1981, for any two teammates, every pair in a season, or each driver's career. Teammates drive similar cars, so this is a fairer view of a driver than win rate
 - **Podium predictions** (`predictions.py`, `podium_model.py`): each driver's podium chance from starting place and recent form, tested on every race since 2019 using only earlier seasons. To the end of 2026, the model's top three named 2.03 of the 3 podium finishers per race, about the same as picking the first three on the grid (2.05). Its gain is in the chances themselves, with a Brier error 5.5% lower than a model using grid place alone
 
 ```bash

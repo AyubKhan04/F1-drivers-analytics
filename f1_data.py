@@ -94,6 +94,33 @@ def load_results():
 
 
 @st.cache_data
+def load_teammates():
+    """Teammates in each Grand Prix since 1981, always from data/.
+
+    Every pair gives two rows, one from each driver's side. Earlier seasons are left out because teams often ran
+    three or more cars, and other teams entered the same make of car.
+    QualiAhead is empty unless both have a qualifying position, and RaceAhead unless both were classified.
+    """
+    entries = (
+        _csv("Results")[["RaceID", "DriverID", "ConstructorID", "Qualifying", "Finish"]]
+        .merge(_csv("Race")[["RaceID", "Year", "Grand Prix"]], on="RaceID")
+        .merge(_csv("Driver")[["DriverID", "Driver"]], on="DriverID")
+        .merge(_csv("Constructor")[["ConstructorID", "Constructor"]], on="ConstructorID")
+        .rename(columns={"Constructor": "Team"})
+    )
+    entries = entries[entries["Year"] >= 1981]
+    other = entries[["RaceID", "ConstructorID", "Driver", "Qualifying", "Finish"]].rename(columns={
+        "Driver": "Teammate", "Qualifying": "TeammateQualifying", "Finish": "TeammateFinish",
+    })
+    pairs = entries.merge(other, on=["RaceID", "ConstructorID"])
+    pairs = pairs[pairs["Driver"] != pairs["Teammate"]]
+    for ahead, column in (("QualiAhead", "Qualifying"), ("RaceAhead", "Finish")):
+        mine, theirs = pairs[column], pairs[f"Teammate{column}"]
+        pairs[ahead] = (mine < theirs).astype(float).where(mine.notna() & theirs.notna())
+    return pairs.drop(columns="ConstructorID").sort_values(["RaceID", "Team"], ignore_index=True)
+
+
+@st.cache_data
 def load_starters():
     """One row per driver who started each Grand Prix, with names and in race order, always from data/."""
     results = _csv("Results")
