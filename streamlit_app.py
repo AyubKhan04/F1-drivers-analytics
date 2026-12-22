@@ -1,9 +1,31 @@
 """Entry point for the hosted app: the findings, dashboards and predictions behind one address."""
+import importlib
+import sys
+from pathlib import Path
+
 import streamlit as st
 
-from f1_data import refresh_if_updated
 
-refresh_if_updated()
+def import_current(name):
+    """Import a shared module, again if its file has changed.
+
+    The hosted app keeps running when new code arrives. The pages are read again, but Python would go on
+    using the module already in memory, and a page that needs a newer function would fail.
+    """
+    changed = (Path(__file__).resolve().parent / f"{name}.py").stat().st_mtime_ns
+    module = sys.modules.get(name)
+    if getattr(module, "_file_changed", None) != changed:
+        sys.modules.pop(name, None)
+        module = importlib.import_module(name)
+        module._file_changed = changed
+    return module
+
+
+# Every module that the pages import from this repository belongs here.
+f1_data = import_current("f1_data")
+import_current("podium_model")
+
+f1_data.refresh_if_updated()
 
 st.navigation([
     st.Page("findings.py", title="Key findings", icon="🏁", url_path="findings", default=True),
