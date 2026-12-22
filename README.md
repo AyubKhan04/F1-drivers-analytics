@@ -1,128 +1,60 @@
-DAproj - Data Analytics Project
-This repository contains a comprehensive Data Analytics project that explores datasets and implements machine learning models to derive insights and solve predictive tasks. The project demonstrates various data preprocessing, visualization, and modeling techniques using popular Python libraries.
+# F1 Drivers Analytics
 
-Table of Contents
-About the Project
-Features
-Installation
-Usage
-Project Workflow
-Running the Code
-Technologies Used
-Contributing
-License
-About the Project
-This project is designed to solve a real-world data analytics problem using Python and data science tools. The repository includes notebooks and scripts for:
+Two interactive Streamlit dashboards for exploring Formula 1 data stored in MongoDB: one for driver careers, one for race stints and tyres. The project was built as "F1 Apex Vision Analytics" for a data analytics course.
 
-Data preprocessing and cleaning
-Exploratory Data Analysis (EDA)
-Model building and evaluation
-Handling imbalanced datasets using techniques like SMOTE-Tomek
-Multiclass and multilabel classification tasks
-Features
-Data Preprocessing:
+## Authors
 
-Handling missing values
-Scaling and encoding of features
-Combining oversampling and undersampling with SMOTE-Tomek
-Exploratory Data Analysis (EDA):
+- Ayub Khan ([@AyubKhan04](https://github.com/AyubKhan04))
+- Aryan Prakash ([@Aryanprakash05](https://github.com/Aryanprakash05))
 
-Visualizations using matplotlib and seaborn
-Understanding data distributions and relationships
-Machine Learning Models:
+Originally published at [Aryanprakash05/DAproj](https://github.com/Aryanprakash05/DAproj).
 
-Clone the repository:
-bash
-Copy code
-git clone https://github.com/Aryanprakash05/DAproj.git
-Navigate to the project directory:
-bash
-Copy code
-cd DAproj
-Create a virtual environment (optional but recommended):
-bash
-Copy code
+## Dashboards
+
+### Driver careers (`proj.py`)
+
+- Filter by nationality, season range, minimum points per entry and championship winners
+- Key metrics: number of drivers, average championships, years active and points per entry
+- Charts: championships by nationality, points distribution, championships against years active, championships over time, drivers by nationality
+- Top drivers table and single-driver lookup
+
+### Race stints and tyres (`proj2.py`)
+
+- Filter by event, team and driver
+- Charts: grid against race position, stint length, tyre compound against position, track and air temperature, fuel slope across stints, track temperature against stint length, designed laps by position
+- Dataset summary and a feature correlation heatmap
+
+## Setup
+
+You need Python 3 and a MongoDB server on `localhost:27017`.
+
+```bash
 python -m venv venv
-source venv/bin/activate  # For Linux/Mac
-venv\Scripts\activate     # For Windows
-Install the required dependencies:
-bash
-Copy code
+source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-Usage
-Open the Jupyter Notebook or Python script provided in the repository:
+```
 
-Predictive_Maintenance_multilabel_classification.ipynb for notebook users
-Run the respective .py files if scripts are included.
-Configure the dataset:
+The datasets are not included in this repository. Load your own into the `mydatabase` database:
 
-Ensure the dataset is located in the appropriate directory, as mentioned in the code.
-Update the dataset path if needed.
-Run the code cells or script step by step to execute the pipeline:
+| Collection | Used by | Fields the dashboard needs |
+| --- | --- | --- |
+| `mycollection` | `proj.py` | `Driver`, `Nationality`, `Seasons` (array of years as numbers), `Championships`, `Years_Active`, `Points_Per_Entry` |
+| `mycollection2` | `proj2.py` | `EventName`, `Driver`, `Team`, `Compound`, `GridPosition`, `Position`, `StintLen`, `TyreAge`, `lapNumberAtBeginingOfStint`, `designedLaps`, `fuel_slope`, `deg_slope`, `meanTrackTemp`, `meanAirTemp`, `meanHumid`, `Rainfall` |
 
-Data loading and preprocessing
-Exploratory Data Analysis (EDA)
-Model training and evaluation
-The results will be displayed in the console or as visualizations in the notebook.
+For example, with JSON array files:
 
-Project Workflow
-Data Preprocessing:
+```bash
+mongoimport --db mydatabase --collection mycollection --file drivers.json --jsonArray
+mongoimport --db mydatabase --collection mycollection2 --file stints.json --jsonArray
+```
 
-Handle missing or inconsistent data values.
-Scale numerical features and encode categorical ones.
-Balance the dataset using SMOTE-Tomek.
-Exploratory Data Analysis (EDA):
+## Run
 
-Understand the relationships between features.
-Generate plots for better insights into the data.
-Model Training:
+```bash
+streamlit run proj.py
+streamlit run proj2.py
+```
 
-Build pipelines with preprocessing and base models (e.g., LightGBM, Random Forest).
-Experiment with advanced techniques like OvR and classifier chains.
-Model Evaluation:
+## Built with
 
-Evaluate models using multiclass and multilabel metrics like Accuracy, MCC, and F1-Score.
-Running the Code
-To run the project, follow these steps:
-
-Jupyter Notebook:
-
-Launch Jupyter Notebook:
-bash
-Copy code
-jupyter notebook
-Open Predictive_Maintenance_multilabel_classification.ipynb and run cells sequentially.
-Python Script:
-
-Run the main Python script:
-bash
-Copy code
-python main_script.py
-Ensure that the dataset is correctly linked within the script.
-Results:
-
-Results will be displayed as printed output or saved plots, depending on the implementation.
-Technologies Used
-The project is built using the following technologies and libraries:
-
-Technology	Purpose
-Python	Programming language for data processing
-Jupyter Notebook	Code development and visualization environment
-Pandas & NumPy	Data manipulation and numerical computations
-Matplotlib & Seaborn	Data visualization
-Scikit-learn	Machine learning algorithms and evaluation
-Imbalanced-learn	Handling imbalanced datasets
-LightGBM	Gradient boosting model
-CatBoost	Gradient boosting model for categorical data
-SMOTE-Tomek	Oversampling and undersampling technique
-Contributing
-Contributions are welcome! If you have suggestions or improvements, please follow these steps:
-
-Fork the repository.
-Create a new branch for your changes.
-Commit and push your changes.
-Submit a pull request with a description of your changes.
-License
-This project is licensed under the MIT License. Feel free to use and modify it as per your needs.
-
-Let me know if you need further customization for this README!
+Python, Streamlit, MongoDB (PyMongo), pandas, Matplotlib and Seaborn.
