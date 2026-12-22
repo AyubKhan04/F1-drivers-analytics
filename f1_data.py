@@ -83,6 +83,25 @@ def load_results():
 
 
 @st.cache_data
+def load_starters():
+    """One row per driver who started each Grand Prix, with names and in race order, always from data/."""
+    results = _csv("Results")
+    races = _csv("Race")[["RaceID", "Year", "Grand Prix"]]
+    teams = _csv("Constructor")[["ConstructorID", "Constructor"]].rename(columns={"Constructor": "Team"})
+    starters = (
+        results[results["IsStart"] == 1]
+        .merge(races, on="RaceID")
+        .merge(_csv("Driver")[["DriverID", "Driver"]], on="DriverID")
+        .merge(teams, on="ConstructorID")
+        .sort_values(["RaceID", "Race Order"], ignore_index=True)
+    )
+    return starters[[
+        "RaceID", "Year", "Grand Prix", "DriverID", "Driver", "ConstructorID", "Team", "Grid", "Race Order", "Result",
+        "IsPodium",
+    ]]
+
+
+@st.cache_data
 def load_tyre_stints():
     """Every stint since 2019 on Soft, Medium or Hard tyres, always from data/."""
     stints = _csv("Stints")
