@@ -51,15 +51,15 @@ The app reads the CSV files in `data/`, so it needs no database. To use your own
 | Tyres and stints | Tyre degradation, stint length and compound use since 2019, by driver, Grand Prix and year |
 | Race detail | Drill-through page: classification and tyre strategy for one race |
 
-These four are screenshots from Power BI Desktop, taken on 22 December 2026:
+These are screenshots from Power BI Desktop, taken on 22 December 2026:
+
+![Season page](screenshots/season.png)
 
 | Drivers | Poles and grid |
 |---|---|
 | ![Drivers page](screenshots/drivers.png) | ![Poles and grid page](screenshots/poles-and-grid.png) |
 | **Tyres and stints** | **Race detail** |
 | ![Tyres and stints page](screenshots/tyres-and-stints.png) | ![Race detail page](screenshots/race-detail.png) |
-
-The [Season page image](preview/season.png) is drawn by a script from the project files, not a Power BI screenshot.
 
 ### Open the report
 
