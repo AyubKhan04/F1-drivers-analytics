@@ -16,8 +16,8 @@ def bars(data, x, y, number_format, x_title, y_title, order=None):
         y=alt.Y(f"{y}:Q", title=y_title, axis=alt.Axis(format=number_format, tickCount=4)),
         tooltip=[alt.Tooltip(f"{x}:O", title=x_title), alt.Tooltip(f"{y}:Q", title=y_title, format=number_format)],
     )
-    columns = base.mark_bar(color=ACCENT, size=28, cornerRadiusEnd=4)
-    labels = base.mark_text(dy=-8, color="gray").encode(text=alt.Text(f"{y}:Q", format=number_format))
+    columns = base.mark_bar(color=ACCENT, width=alt.RelativeBandSize(0.75), cornerRadiusEnd=4)
+    labels = base.mark_text(dy=-8, color="gray", fontSize=10).encode(text=alt.Text(f"{y}:Q", format=number_format))
     return (columns + labels).properties(height=280)
 
 

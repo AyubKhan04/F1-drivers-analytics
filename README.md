@@ -2,6 +2,8 @@
 
 Formula 1 from 1950 to the latest race, explored in two ways: an interactive Streamlit app and a Power BI report. Both read the same data, which a Python and SQL pipeline cleans and joins from public sources.
 
+**[Open the live app](https://f1-drivers-analytics.streamlit.app/)**
+
 ## Key findings
 
 Calculated from every Grand Prix from 1950 to the end of the 2026 season. The app's first page shows the same findings as charts and recalculates them from the data.
