@@ -54,11 +54,28 @@ SELECT race_id, driver_id, position, points
 FROM stg_round_standings JOIN dim_driver USING (driver_ref) JOIN dim_race USING (race_id);
 
 -- Laps joined to the driver who was in that car, using race and car number.
+-- Stints are renumbered here. The source starts a new one at every red flag and at some restarts, even
+-- when the car keeps its tyres. A new stint counts only if the compound changes or the tyre age does not
+-- simply carry on.
 CREATE OR REPLACE TABLE lap AS
-SELECT l.*, d.driver_id, d.constructor_id,
-       ROW_NUMBER() OVER (PARTITION BY l.race_id, d.driver_id, l.stint ORDER BY l.lap) AS stint_lap
-FROM stg_laps l
-JOIN (SELECT race_id, car_number, driver_id, constructor_id FROM stg_results
-      JOIN dim_driver USING (driver_ref) JOIN dim_constructor USING (constructor_ref)) d
-  USING (race_id, car_number)
-WHERE l.stint IS NOT NULL;
+WITH joined AS (
+    SELECT l.*, d.driver_id, d.constructor_id
+    FROM stg_laps l
+    JOIN (SELECT race_id, car_number, driver_id, constructor_id FROM stg_results
+          JOIN dim_driver USING (driver_ref) JOIN dim_constructor USING (constructor_ref)) d
+      USING (race_id, car_number)
+    WHERE l.stint IS NOT NULL
+), marked AS (
+    SELECT *, COALESCE(stint <> LAG(stint) OVER driver_laps, FALSE) AND NOT COALESCE(
+                  compound = LAG(compound) OVER driver_laps
+                  AND tyre_life - LAG(tyre_life) OVER driver_laps = lap - LAG(lap) OVER driver_laps, FALSE)
+              AS is_tyre_change
+    FROM joined
+    WINDOW driver_laps AS (PARTITION BY race_id, driver_id ORDER BY lap)
+), numbered AS (
+    SELECT * REPLACE (1 + COUNT(*) FILTER (is_tyre_change) OVER (
+        PARTITION BY race_id, driver_id ORDER BY lap) AS stint)
+    FROM marked
+)
+SELECT *, ROW_NUMBER() OVER (PARTITION BY race_id, driver_id, stint ORDER BY lap) AS stint_lap
+FROM numbered;

@@ -998,8 +998,8 @@ RaceID,Year,Round,Race Date,Race,Grand Prix,Circuit,Country,Race Laps,Fuel Trend
 997,2018,21,2018-11-25,2018 21 Abu Dhabi,Abu Dhabi,Yas Marina,United Arab Emirates,55,
 998,2019,1,2019-03-17,2019 01 Australia,Australia,Albert Park,Australia,58,0.018
 999,2019,2,2019-03-31,2019 02 Bahrain,Bahrain,Bahrain,Bahrain,57,-0.0533
-1000,2019,3,2019-04-14,2019 03 China,China,Shanghai,China,56,-0.072
-1001,2019,4,2019-04-28,2019 04 Azerbaijan,Azerbaijan,Baku,Azerbaijan,51,-0.0977
+1000,2019,3,2019-04-14,2019 03 China,China,Shanghai,China,56,-0.0719
+1001,2019,4,2019-04-28,2019 04 Azerbaijan,Azerbaijan,Baku,Azerbaijan,51,-0.0947
 1002,2019,5,2019-05-12,2019 05 Spain,Spain,Catalunya,Spain,66,-0.0559
 1003,2019,6,2019-05-26,2019 06 Monaco,Monaco,Monaco,Monaco,78,-0.0546
 1004,2019,7,2019-06-09,2019 07 Canada,Canada,Gilles Villeneuve,Canada,70,-0.0484
@@ -1009,15 +1009,15 @@ RaceID,Year,Round,Race Date,Race,Grand Prix,Circuit,Country,Race Laps,Fuel Trend
 1008,2019,11,2019-07-28,2019 11 Germany,Germany,Hockenheimring,Germany,64,-0.1468
 1009,2019,12,2019-08-04,2019 12 Hungary,Hungary,Hungaroring,Hungary,70,-0.0541
 1010,2019,13,2019-09-01,2019 13 Belgium,Belgium,Spa-Francorchamps,Belgium,44,-0.096
-1011,2019,14,2019-09-08,2019 14 Italy,Italy,Monza,Italy,53,-0.0534
+1011,2019,14,2019-09-08,2019 14 Italy,Italy,Monza,Italy,53,-0.0562
 1012,2019,15,2019-09-22,2019 15 Singapore,Singapore,Marina Bay,Singapore,61,-0.0545
-1013,2019,16,2019-09-29,2019 16 Russia,Russia,Sirius,Russia,53,-0.0664
+1013,2019,16,2019-09-29,2019 16 Russia,Russia,Sirius,Russia,53,-0.0645
 1014,2019,17,2019-10-13,2019 17 Japan,Japan,Suzuka,Japan,52,-0.0603
 1015,2019,18,2019-10-27,2019 18 Mexico,Mexico,Hermanos Rodríguez,Mexico,71,-0.0551
 1016,2019,19,2019-11-03,2019 19 United States,United States,Americas,United States of America,56,-0.0709
 1017,2019,20,2019-11-17,2019 20 Brazil,Brazil,José Carlos Pace,Brazil,71,-0.0302
 1018,2019,21,2019-12-01,2019 21 Abu Dhabi,Abu Dhabi,Yas Marina,United Arab Emirates,55,-0.0849
-1019,2020,1,2020-07-05,2020 01 Austria,Austria,Red Bull Ring,Austria,71,-0.0007
+1019,2020,1,2020-07-05,2020 01 Austria,Austria,Red Bull Ring,Austria,71,0.0111
 1020,2020,2,2020-07-12,2020 02 Styria,Styria,Red Bull Ring,Austria,71,-0.0352
 1021,2020,3,2020-07-19,2020 03 Hungary,Hungary,Hungaroring,Hungary,70,-0.065
 1022,2020,4,2020-08-02,2020 04 Great Britain,Great Britain,Silverstone,United Kingdom,52,-0.0374
@@ -1025,26 +1025,26 @@ RaceID,Year,Round,Race Date,Race,Grand Prix,Circuit,Country,Race Laps,Fuel Trend
 1024,2020,6,2020-08-16,2020 06 Spain,Spain,Catalunya,Spain,66,-0.0563
 1025,2020,7,2020-08-30,2020 07 Belgium,Belgium,Spa-Francorchamps,Belgium,44,-0.1486
 1026,2020,8,2020-09-06,2020 08 Italy,Italy,Monza,Italy,53,-0.0501
-1027,2020,9,2020-09-13,2020 09 Tuscany,Tuscany,Mugello,Italy,59,-0.0753
+1027,2020,9,2020-09-13,2020 09 Tuscany,Tuscany,Mugello,Italy,59,-0.076
 1028,2020,10,2020-09-27,2020 10 Russia,Russia,Sirius,Russia,53,-0.0533
 1029,2020,11,2020-10-11,2020 11 Eifel,Eifel,Nürburgring,Germany,60,-0.07
 1030,2020,12,2020-10-25,2020 12 Portugal,Portugal,Portimão,Portugal,66,-0.0684
 1031,2020,13,2020-11-01,2020 13 Emilia Romagna,Emilia Romagna,Enzo e Dino Ferrari,Italy,63,-0.0508
 1032,2020,14,2020-11-15,2020 14 Turkey,Turkey,İstanbul Park,Turkey,58,
-1033,2020,15,2020-11-29,2020 15 Bahrain,Bahrain,Bahrain,Bahrain,57,-0.0632
-1034,2020,16,2020-12-06,2020 16 Sakhir,Sakhir,Bahrain,Bahrain,87,-0.0293
+1033,2020,15,2020-11-29,2020 15 Bahrain,Bahrain,Bahrain,Bahrain,57,-0.0652
+1034,2020,16,2020-12-06,2020 16 Sakhir,Sakhir,Bahrain,Bahrain,87,-0.0298
 1035,2020,17,2020-12-13,2020 17 Abu Dhabi,Abu Dhabi,Yas Marina,United Arab Emirates,55,-0.0876
 1036,2021,1,2021-03-28,2021 01 Bahrain,Bahrain,Bahrain,Bahrain,56,-0.0681
-1037,2021,2,2021-04-18,2021 02 Emilia Romagna,Emilia Romagna,Enzo e Dino Ferrari,Italy,63,-0.2478
+1037,2021,2,2021-04-18,2021 02 Emilia Romagna,Emilia Romagna,Enzo e Dino Ferrari,Italy,63,-0.0413
 1038,2021,3,2021-05-02,2021 03 Portugal,Portugal,Portimão,Portugal,66,-0.0147
 1039,2021,4,2021-05-09,2021 04 Spain,Spain,Catalunya,Spain,66,-0.0514
 1040,2021,5,2021-05-23,2021 05 Monaco,Monaco,Monaco,Monaco,78,-0.0282
-1041,2021,6,2021-06-06,2021 06 Azerbaijan,Azerbaijan,Baku,Azerbaijan,51,-0.0532
+1041,2021,6,2021-06-06,2021 06 Azerbaijan,Azerbaijan,Baku,Azerbaijan,51,-0.0531
 1042,2021,7,2021-06-20,2021 07 France,France,Paul Ricard,France,53,-0.0557
 1043,2021,8,2021-06-27,2021 08 Styria,Styria,Red Bull Ring,Austria,71,-0.0025
 1044,2021,9,2021-07-04,2021 09 Austria,Austria,Red Bull Ring,Austria,71,-0.0464
 1045,2021,10,2021-07-18,2021 10 Great Britain,Great Britain,Silverstone,United Kingdom,52,-0.0625
-1046,2021,11,2021-08-01,2021 11 Hungary,Hungary,Hungaroring,Hungary,70,-0.0856
+1046,2021,11,2021-08-01,2021 11 Hungary,Hungary,Hungaroring,Hungary,70,-0.0839
 1047,2021,12,2021-08-29,2021 12 Belgium,Belgium,Spa-Francorchamps,Belgium,1,
 1048,2021,13,2021-09-05,2021 13 Netherlands,Netherlands,Zandvoort,Netherlands,72,-0.0335
 1049,2021,14,2021-09-12,2021 14 Italy,Italy,Monza,Italy,53,-0.0373
@@ -1052,25 +1052,25 @@ RaceID,Year,Round,Race Date,Race,Grand Prix,Circuit,Country,Race Laps,Fuel Trend
 1051,2021,16,2021-10-10,2021 16 Turkey,Turkey,İstanbul Park,Turkey,58,
 1052,2021,17,2021-10-24,2021 17 United States,United States,Americas,United States of America,56,-0.0691
 1053,2021,18,2021-11-07,2021 18 Mexico,Mexico,Hermanos Rodríguez,Mexico,71,-0.0656
-1054,2021,19,2021-11-14,2021 19 São Paulo,São Paulo,José Carlos Pace,Brazil,71,-0.0497
+1054,2021,19,2021-11-14,2021 19 São Paulo,São Paulo,José Carlos Pace,Brazil,71,-0.0458
 1055,2021,20,2021-11-21,2021 20 Qatar,Qatar,Lusail,Qatar,57,-0.0807
 1056,2021,21,2021-12-05,2021 21 Saudi Arabia,Saudi Arabia,Jeddah,Saudi Arabia,50,-0.0513
 1057,2021,22,2021-12-12,2021 22 Abu Dhabi,Abu Dhabi,Yas Marina,United Arab Emirates,58,-0.0529
 1058,2022,1,2022-03-20,2022 01 Bahrain,Bahrain,Bahrain,Bahrain,57,-0.0835
-1059,2022,2,2022-03-27,2022 02 Saudi Arabia,Saudi Arabia,Jeddah,Saudi Arabia,50,-0.1806
+1059,2022,2,2022-03-27,2022 02 Saudi Arabia,Saudi Arabia,Jeddah,Saudi Arabia,50,-0.0477
 1060,2022,3,2022-04-10,2022 03 Australia,Australia,Albert Park,Australia,58,-0.0644
 1061,2022,4,2022-04-24,2022 04 Emilia Romagna,Emilia Romagna,Enzo e Dino Ferrari,Italy,63,0.103
 1062,2022,5,2022-05-08,2022 05 Miami,Miami,Miami,United States of America,57,-0.0495
 1063,2022,6,2022-05-22,2022 06 Spain,Spain,Catalunya,Spain,66,-0.0507
 1064,2022,7,2022-05-29,2022 07 Monaco,Monaco,Monaco,Monaco,64,-0.2723
-1065,2022,8,2022-06-12,2022 08 Azerbaijan,Azerbaijan,Baku,Azerbaijan,51,-0.0756
+1065,2022,8,2022-06-12,2022 08 Azerbaijan,Azerbaijan,Baku,Azerbaijan,51,-0.0755
 1066,2022,9,2022-06-19,2022 09 Canada,Canada,Gilles Villeneuve,Canada,70,-0.0353
 1067,2022,10,2022-07-03,2022 10 Great Britain,Great Britain,Silverstone,United Kingdom,52,-0.0527
 1068,2022,11,2022-07-10,2022 11 Austria,Austria,Red Bull Ring,Austria,71,-0.0362
 1069,2022,12,2022-07-24,2022 12 France,France,Paul Ricard,France,53,-0.0621
 1070,2022,13,2022-07-31,2022 13 Hungary,Hungary,Hungaroring,Hungary,70,-0.0316
 1071,2022,14,2022-08-28,2022 14 Belgium,Belgium,Spa-Francorchamps,Belgium,44,-0.0747
-1072,2022,15,2022-09-04,2022 15 Netherlands,Netherlands,Zandvoort,Netherlands,72,-0.0385
+1072,2022,15,2022-09-04,2022 15 Netherlands,Netherlands,Zandvoort,Netherlands,72,-0.041
 1073,2022,16,2022-09-11,2022 16 Italy,Italy,Monza,Italy,53,-0.038
 1074,2022,17,2022-10-02,2022 17 Singapore,Singapore,Marina Bay,Singapore,59,-0.0829
 1075,2022,18,2022-10-09,2022 18 Japan,Japan,Suzuka,Japan,28,
@@ -1078,15 +1078,15 @@ RaceID,Year,Round,Race Date,Race,Grand Prix,Circuit,Country,Race Laps,Fuel Trend
 1077,2022,20,2022-10-30,2022 20 Mexico,Mexico,Hermanos Rodríguez,Mexico,71,-0.0187
 1078,2022,21,2022-11-13,2022 21 São Paulo,São Paulo,José Carlos Pace,Brazil,71,-0.0411
 1079,2022,22,2022-11-20,2022 22 Abu Dhabi,Abu Dhabi,Yas Marina,United Arab Emirates,58,-0.0469
-1080,2023,1,2023-03-05,2023 01 Bahrain,Bahrain,Bahrain,Bahrain,57,-0.0813
+1080,2023,1,2023-03-05,2023 01 Bahrain,Bahrain,Bahrain,Bahrain,57,-0.081
 1081,2023,2,2023-03-19,2023 02 Saudi Arabia,Saudi Arabia,Jeddah,Saudi Arabia,50,-0.0263
-1082,2023,3,2023-04-02,2023 03 Australia,Australia,Albert Park,Australia,58,-0.066
+1082,2023,3,2023-04-02,2023 03 Australia,Australia,Albert Park,Australia,58,-0.0598
 1083,2023,4,2023-04-30,2023 04 Azerbaijan,Azerbaijan,Baku,Azerbaijan,51,-0.0647
 1084,2023,5,2023-05-07,2023 05 Miami,Miami,Miami,United States of America,57,-0.0139
 1085,2023,6,2023-05-28,2023 06 Monaco,Monaco,Monaco,Monaco,78,-0.0095
 1086,2023,7,2023-06-04,2023 07 Spain,Spain,Catalunya,Spain,66,-0.054
 1087,2023,8,2023-06-18,2023 08 Canada,Canada,Gilles Villeneuve,Canada,70,-0.0449
-1088,2023,9,2023-07-02,2023 09 Austria,Austria,Red Bull Ring,Austria,71,-0.0404
+1088,2023,9,2023-07-02,2023 09 Austria,Austria,Red Bull Ring,Austria,71,-0.0386
 1089,2023,10,2023-07-09,2023 10 Great Britain,Great Britain,Silverstone,United Kingdom,52,-0.0445
 1090,2023,11,2023-07-23,2023 11 Hungary,Hungary,Hungaroring,Hungary,70,-0.0467
 1091,2023,12,2023-07-30,2023 12 Belgium,Belgium,Spa-Francorchamps,Belgium,44,-0.0926
@@ -1096,17 +1096,17 @@ RaceID,Year,Round,Race Date,Race,Grand Prix,Circuit,Country,Race Laps,Fuel Trend
 1095,2023,16,2023-09-24,2023 16 Japan,Japan,Suzuka,Japan,53,-0.0715
 1096,2023,17,2023-10-08,2023 17 Qatar,Qatar,Lusail,Qatar,57,-0.0867
 1097,2023,18,2023-10-22,2023 18 United States,United States,Americas,United States of America,56,-0.0712
-1098,2023,19,2023-10-29,2023 19 Mexico,Mexico,Hermanos Rodríguez,Mexico,71,-0.0319
-1099,2023,20,2023-11-05,2023 20 São Paulo,São Paulo,José Carlos Pace,Brazil,71,-0.0413
+1098,2023,19,2023-10-29,2023 19 Mexico,Mexico,Hermanos Rodríguez,Mexico,71,-0.0315
+1099,2023,20,2023-11-05,2023 20 São Paulo,São Paulo,José Carlos Pace,Brazil,71,-0.041
 1100,2023,21,2023-11-19,2023 21 Las Vegas,Las Vegas,Las Vegas,United States of America,50,-0.0963
 1101,2023,22,2023-11-26,2023 22 Abu Dhabi,Abu Dhabi,Yas Marina,United Arab Emirates,58,-0.0566
 1102,2024,1,2024-03-02,2024 01 Bahrain,Bahrain,Bahrain,Bahrain,57,-0.0731
 1103,2024,2,2024-03-09,2024 02 Saudi Arabia,Saudi Arabia,Jeddah,Saudi Arabia,50,-0.1012
 1104,2024,3,2024-03-24,2024 03 Australia,Australia,Albert Park,Australia,58,-0.0507
-1105,2024,4,2024-04-07,2024 04 Japan,Japan,Suzuka,Japan,53,-0.0921
+1105,2024,4,2024-04-07,2024 04 Japan,Japan,Suzuka,Japan,53,-0.0914
 1106,2024,5,2024-04-21,2024 05 China,China,Shanghai,China,56,-0.0785
-1107,2024,6,2024-05-05,2024 06 Miami,Miami,Miami,United States of America,57,-0.0411
-1108,2024,7,2024-05-19,2024 07 Emilia Romagna,Emilia Romagna,Enzo e Dino Ferrari,Italy,63,-0.029
+1107,2024,6,2024-05-05,2024 06 Miami,Miami,Miami,United States of America,57,-0.041
+1108,2024,7,2024-05-19,2024 07 Emilia Romagna,Emilia Romagna,Enzo e Dino Ferrari,Italy,63,-0.0306
 1109,2024,8,2024-05-26,2024 08 Monaco,Monaco,Monaco,Monaco,78,-0.0276
 1110,2024,9,2024-06-09,2024 09 Canada,Canada,Gilles Villeneuve,Canada,70,-0.2032
 1111,2024,10,2024-06-23,2024 10 Spain,Spain,Catalunya,Spain,66,-0.0598
@@ -1122,7 +1122,7 @@ RaceID,Year,Round,Race Date,Race,Grand Prix,Circuit,Country,Race Laps,Fuel Trend
 1121,2024,20,2024-10-27,2024 20 Mexico,Mexico,Hermanos Rodríguez,Mexico,71,-0.0569
 1122,2024,21,2024-11-03,2024 21 São Paulo,São Paulo,José Carlos Pace,Brazil,69,
 1123,2024,22,2024-11-24,2024 22 Las Vegas,Las Vegas,Las Vegas,United States of America,50,-0.0864
-1124,2024,23,2024-12-01,2024 23 Qatar,Qatar,Lusail,Qatar,57,-0.0623
+1124,2024,23,2024-12-01,2024 23 Qatar,Qatar,Lusail,Qatar,57,-0.0608
 1125,2024,24,2024-12-08,2024 24 Abu Dhabi,Abu Dhabi,Yas Marina,United Arab Emirates,58,-0.0544
 1126,2025,1,2025-03-16,2025 01 Australia,Australia,Albert Park,Australia,57,
 1127,2025,2,2025-03-23,2025 02 China,China,Shanghai,China,56,-0.0728
@@ -1143,30 +1143,30 @@ RaceID,Year,Round,Race Date,Race,Grand Prix,Circuit,Country,Race Laps,Fuel Trend
 1142,2025,17,2025-09-21,2025 17 Azerbaijan,Azerbaijan,Baku,Azerbaijan,51,-0.0276
 1143,2025,18,2025-10-05,2025 18 Singapore,Singapore,Marina Bay,Singapore,62,-0.0005
 1144,2025,19,2025-10-19,2025 19 United States,United States,Americas,United States of America,56,-0.0501
-1145,2025,20,2025-10-26,2025 20 Mexico,Mexico,Hermanos Rodríguez,Mexico,71,-0.0412
+1145,2025,20,2025-10-26,2025 20 Mexico,Mexico,Hermanos Rodríguez,Mexico,71,-0.0421
 1146,2025,21,2025-11-09,2025 21 São Paulo,São Paulo,José Carlos Pace,Brazil,71,-0.0298
 1147,2025,22,2025-11-23,2025 22 Las Vegas,Las Vegas,Las Vegas,United States of America,50,-0.0755
 1148,2025,23,2025-11-30,2025 23 Qatar,Qatar,Lusail,Qatar,57,-0.0762
 1149,2025,24,2025-12-07,2025 24 Abu Dhabi,Abu Dhabi,Yas Marina,United Arab Emirates,58,-0.0591
-1150,2026,1,2026-03-08,2026 01 Australia,Australia,Albert Park,Australia,58,-0.0569
+1150,2026,1,2026-03-08,2026 01 Australia,Australia,Albert Park,Australia,58,-0.0586
 1151,2026,2,2026-03-15,2026 02 China,China,Shanghai,China,56,0.0318
 1152,2026,3,2026-03-29,2026 03 Japan,Japan,Suzuka,Japan,53,-0.0509
-1153,2026,4,2026-05-03,2026 04 Miami,Miami,Miami,United States of America,57,0.023
-1154,2026,5,2026-05-24,2026 05 Canada,Canada,Gilles Villeneuve,Canada,68,-0.0313
-1155,2026,6,2026-06-07,2026 06 Monaco,Monaco,Monaco,Monaco,78,-0.028
+1153,2026,4,2026-05-03,2026 04 Miami,Miami,Miami,United States of America,57,-0.0083
+1154,2026,5,2026-05-24,2026 05 Canada,Canada,Gilles Villeneuve,Canada,68,-0.0308
+1155,2026,6,2026-06-07,2026 06 Monaco,Monaco,Monaco,Monaco,78,-0.0284
 1156,2026,7,2026-06-14,2026 07 Barcelona-Catalunya,Barcelona-Catalunya,Catalunya,Spain,66,-0.0576
 1157,2026,8,2026-06-28,2026 08 Austria,Austria,Red Bull Ring,Austria,71,-0.0402
-1158,2026,9,2026-07-05,2026 09 Great Britain,Great Britain,Silverstone,United Kingdom,52,-0.0569
+1158,2026,9,2026-07-05,2026 09 Great Britain,Great Britain,Silverstone,United Kingdom,52,-0.0573
 1159,2026,10,2026-07-19,2026 10 Belgium,Belgium,Spa-Francorchamps,Belgium,44,-0.0508
 1160,2026,11,2026-07-26,2026 11 Hungary,Hungary,Hungaroring,Hungary,70,-0.0516
-1161,2026,12,2026-08-23,2026 12 Netherlands,Netherlands,Zandvoort,Netherlands,72,-0.0408
+1161,2026,12,2026-08-23,2026 12 Netherlands,Netherlands,Zandvoort,Netherlands,72,-0.0409
 1162,2026,13,2026-09-06,2026 13 Italy,Italy,Monza,Italy,53,-0.0497
 1163,2026,14,2026-09-13,2026 14 Spain,Spain,Madring,Spain,57,-0.0809
-1164,2026,15,2026-09-26,2026 15 Azerbaijan,Azerbaijan,Baku,Azerbaijan,51,-0.0597
+1164,2026,15,2026-09-26,2026 15 Azerbaijan,Azerbaijan,Baku,Azerbaijan,51,-0.0596
 1165,2026,16,2026-10-04,2026 16 Bahrain,Bahrain,Sepang,Malaysia,55,-0.0702
 1166,2026,17,2026-10-11,2026 17 Singapore,Singapore,Marina Bay,Singapore,62,-0.0394
 1167,2026,18,2026-10-25,2026 18 United States,United States,Americas,United States of America,56,-0.0636
-1168,2026,19,2026-11-01,2026 19 Mexico,Mexico,Hermanos Rodríguez,Mexico,71,-0.0264
+1168,2026,19,2026-11-01,2026 19 Mexico,Mexico,Hermanos Rodríguez,Mexico,71,-0.027
 1169,2026,20,2026-11-08,2026 20 São Paulo,São Paulo,José Carlos Pace,Brazil,71,-0.076
 1170,2026,21,2026-11-22,2026 21 Las Vegas,Las Vegas,Las Vegas,United States of America,50,-0.033
 1171,2026,22,2026-11-29,2026 22 Qatar,Qatar,Lusail,Qatar,57,-0.0551

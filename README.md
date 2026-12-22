@@ -11,7 +11,7 @@ Calculated from every Grand Prix from 1950 to the end of the 2026 season. The ap
 - **Pole position matters more than it used to.** The driver on pole won 44% of all races: 28% in the 1980s, but 56% in the 2020s.
 - **Races are mostly won from the front.** 67% of winners started first or second, and only 2.5% started outside the top ten.
 - **Cars rarely break down or crash out now.** 50% of starts ended in retirement in the 1980s, against 12% in the 2020s.
-- **Hard tyres last longest.** Since 2019 the typical stint is 26 laps on Hard, 19 on Medium and 14 on Soft. Teams choose tyres to suit their strategy, so this shows how tyres are used, not only how they wear.
+- **Hard tyres last longest.** Since 2019 the typical stint is 27 laps on Hard, 19 on Medium and 15 on Soft. Teams choose tyres to suit their strategy, so this shows how tyres are used, not only how they wear.
 
 ## Authors
 
@@ -108,6 +108,7 @@ The job also updates the data inside the Power BI project, and leaves the report
 - Wins, podiums and poles count Grands Prix only. Championship points include sprints.
 - Points systems changed often, so points per start is not comparable between eras.
 - **Tyre degradation** is an estimate. For each race, a regression separates the effect of tyre age from the steady change in lap time as fuel burns off and the track gains grip. Pit laps, laps under yellow flags or safety cars, and outliers are left out. Teams' own figures use data that is not public.
+- **Stints** end only when the car changes tyres. The source also starts a new stint at red flags and some restarts when the tyres stay on, so the pipeline joins those back together.
 - Late laps of a stint come only from the drivers who stayed out, so the tyre-age lines often flatten or fall at the end.
 - Tyre data starts in 2019, the first season with the Soft, Medium and Hard names used today.
 
