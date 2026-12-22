@@ -1,6 +1,6 @@
 # F1 Drivers Analytics
 
-Formula 1 from 1950 to the end of the 2026 season, explored in two ways: an interactive Streamlit app and a Power BI report. Both read the same data, which a Python and SQL pipeline cleans and joins from public sources.
+Formula 1 from 1950 to the latest race, explored in two ways: an interactive Streamlit app and a Power BI report. Both read the same data, which a Python and SQL pipeline cleans and joins from public sources.
 
 ## Key findings
 
@@ -68,7 +68,7 @@ pipeline/build_powerbi.py  writes the Power BI project from data/
 To rebuild the data and the Power BI project:
 
 ```
-pip install -r requirements.txt
+pip install -r pipeline/requirements.txt
 python pipeline/extract.py
 python pipeline/transform.py
 python pipeline/build_powerbi.py
@@ -76,7 +76,15 @@ python pipeline/build_powerbi.py
 
 The last step replaces the report and model folders in `powerbi/`, including any changes made in Power BI Desktop.
 
-The model has 12 tables, 16 relationships and 45 DAX measures. Starts, wins, podiums, poles and titles for all 862 drivers match the career totals published by F1DB.
+The model has 12 tables, 16 relationships and 45 DAX measures. Starts, wins, podiums, poles and titles for every driver match the career totals published by F1DB.
+
+### Automatic updates
+
+[A daily GitHub Actions job](.github/workflows/refresh-data.yml) downloads the newest data, rebuilds the tables and commits them if anything changed. The Streamlit app follows. Results usually arrive before lap and tyre data, so a new race can appear without tyre data at first.
+
+Before publishing, `pipeline/check.py` compares career totals with F1DB, looks for repeated or unmatched rows, and stops if races or tyre data have gone missing.
+
+The job also updates the data inside the Power BI project, and leaves the report design and measures alone. Download the project again to see new races in Power BI.
 
 ## How to read the numbers
 
@@ -88,7 +96,7 @@ The model has 12 tables, 16 relationships and 45 DAX measures. Starts, wins, pod
 
 ## Data sources
 
-- [F1DB](https://github.com/f1db/f1db) v2026.23.0, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Used for races, results, standings, drivers and teams. The tables here are cleaned, joined and reshaped from it.
+- [F1DB](https://github.com/f1db/f1db) (release in `data/source.json`), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Used for races, results, standings, drivers and teams. The tables here are cleaned, joined and reshaped from it.
 - [TracingInsights](https://github.com/TracingInsights) season archives, built with [FastF1](https://github.com/theOehrly/Fast-F1). Used for laps, tyres and weather. The archives are under the MIT or Apache 2.0 licence, depending on the season.
 
 This is an unofficial project and is not associated with Formula 1. The base theme file in `pipeline/theme/` is Microsoft's.

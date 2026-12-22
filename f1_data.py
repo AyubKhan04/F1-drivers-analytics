@@ -6,11 +6,22 @@ import pandas as pd
 import streamlit as st
 
 DATA = Path(__file__).resolve().parent / "data"
+_loaded = None
 SOURCES = (
     "Data: [F1DB](https://github.com/f1db/f1db) (CC BY 4.0) and "
     "[TracingInsights](https://github.com/TracingInsights) (MIT and Apache 2.0), cleaned and joined for this project. "
     "Unofficial, and not associated with Formula 1."
 )
+
+
+def refresh_if_updated():
+    """Forget cached tables when a data update has replaced the CSV files under a running app."""
+    global _loaded
+    stamp = max(path.stat().st_mtime_ns for path in DATA.iterdir())
+    if stamp != _loaded:
+        st.cache_data.clear()
+        st.cache_resource.clear()
+        _loaded = stamp
 
 
 def _mongo(collection):

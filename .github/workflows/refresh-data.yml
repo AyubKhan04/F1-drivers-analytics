@@ -1,0 +1,63 @@
+name: Refresh F1 data
+
+# Runs daily, because results, lap data and later corrections arrive on different days after a race.
+# It commits only when the tables change, and the hosted Streamlit app follows main.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: refresh-data
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: pip install -r pipeline/requirements.txt
+
+      # GitHub stops schedules in public repositories after 60 days without activity, which is
+      # shorter than the winter break. Enabling the workflow again keeps it running.
+      - name: Keep the schedule on
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/refresh-data.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        continue-on-error: true
+
+      - name: Rebuild the tables
+        run: |
+          cp -r data "$RUNNER_TEMP/previous"
+          python pipeline/extract.py
+          python pipeline/transform.py
+      - name: Check the tables
+        run: python pipeline/check.py --previous "$RUNNER_TEMP/previous"
+      - name: Update the data in the Power BI project
+        run: python pipeline/build_powerbi.py --data-only
+
+      - name: Publish if anything changed
+        run: |
+          git add data powerbi
+          if git diff --cached --quiet; then
+            echo "No new data." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          race=$(python -c "import json; print(json.load(open('data/source.json', encoding='utf-8'))['latest_race'])")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update F1 data to the $race"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "Published data up to the $race." >> "$GITHUB_STEP_SUMMARY"

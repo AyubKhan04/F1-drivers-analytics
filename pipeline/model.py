@@ -1,5 +1,6 @@
 """The Power BI semantic model: tables, relationships and DAX measures, written as TMDL."""
 import base64
+import re
 import uuid
 import zlib
 from pathlib import Path
@@ -186,14 +187,17 @@ def quote(name):
     return name if name.isidentifier() else f"'{name}'"
 
 
+def pack(csv_text):
+    packer = zlib.compressobj(9, zlib.DEFLATED, -15)
+    return base64.b64encode(packer.compress(csv_text.encode()) + packer.flush()).decode()
+
+
 def m_source(csv_text, columns):
     """Power Query that carries the table inside the file, so opening it needs no paths or logins."""
-    packer = zlib.compressobj(9, zlib.DEFLATED, -15)
-    packed = base64.b64encode(packer.compress(csv_text.encode()) + packer.flush()).decode()
     types = ", ".join(f'{{"{c}", {M_TYPES[t]}}}' for c, (t, _) in columns.items())
     return [
         "let",
-        f'    Packed = "{packed}",',
+        f'    Packed = "{pack(csv_text)}",',
         "    Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),",
         f'    Csv = Csv.Document(Unpacked, [Delimiter = ",", Columns = {len(columns)}, Encoding = 65001, '
         "QuoteStyle = QuoteStyle.Csv]),",
@@ -233,6 +237,17 @@ def table_tmdl(name, columns, csv_text):
     out += [f"\tpartition {quote(name)} = m", "\t\tmode: import", "\t\tsource ="]
     out += [TAB * 4 + line for line in m_source(csv_text, columns)]
     return "\n".join(out) + "\n"
+
+
+def update_data(folder: Path, data: Path):
+    """Replace only the data packed inside an existing model, so edits made in Power BI Desktop stay."""
+    for name in TABLES.keys() - INLINE.keys():
+        path = folder / "definition" / "tables" / f"{name}.tmdl"
+        packed = pack((data / f"{name}.csv").read_text(encoding="utf-8"))
+        text, found = re.subn(r'(?<=Packed = ")[^"]*', packed, path.read_text(encoding="utf-8"))
+        if found != 1:
+            raise SystemExit(f"{path}: expected one packed table, found {found}")
+        path.write_text(text, encoding="utf-8")
 
 
 def write_model(folder: Path, data: Path):

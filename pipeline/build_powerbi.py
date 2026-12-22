@@ -1,12 +1,16 @@
 """Step 3: write the Power BI project (powerbi/) from the tables in data/.
 
-Usage: python pipeline/build_powerbi.py
+Usage: python pipeline/build_powerbi.py [--data-only]
+
+--data-only keeps the report and model as they are, including changes made in Power BI Desktop,
+and replaces just the data inside them.
 """
+import argparse
 import csv
 import shutil
 from pathlib import Path
 
-from model import tag, write_model
+from model import tag, update_data, write_model
 from report import dump, write_report
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,7 +19,13 @@ PLATFORM = "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/p
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-only", action="store_true")
     out = ROOT / "powerbi"
+    if parser.parse_args().data_only:
+        update_data(out / f"{NAME}.SemanticModel", ROOT / "data")
+        print(f"Updated the data in {out / (NAME + '.pbip')}")
+        return
     model, report = out / f"{NAME}.SemanticModel", out / f"{NAME}.Report"
     for folder in (model, report):
         shutil.rmtree(folder, ignore_errors=True)

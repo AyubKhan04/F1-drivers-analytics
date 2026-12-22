@@ -80,6 +80,7 @@ def main():
     parser.add_argument("--db", default="f1.duckdb")
     args = parser.parse_args()
     con = duckdb.connect(args.db)
+    con.execute("SET threads = 1")  # averages add up in a fixed order, so the same input gives the same files
 
     for name in ("01_staging.sql", "02_model.sql"):
         con.execute((ROOT / "sql" / name).read_text().replace("${RAW}", str(args.raw)))
