@@ -6,6 +6,7 @@ Formula 1 from 1950 to the end of the 2026 season, explored in two ways: an inte
 
 - Ayub Khan ([@AyubKhan04](https://github.com/AyubKhan04))
 - Aryan Prakash ([@Aryanprakash05](https://github.com/Aryanprakash05))
+- Divya Bharathi
 
 The project began as "F1 Apex Vision Analytics", two Streamlit dashboards on MongoDB for a data analytics course, first published at [Aryanprakash05/DAproj](https://github.com/Aryanprakash05/DAproj). In December 2026 the dashboards moved to freshly sourced data, and the Power BI report was built as a new version.
 
