@@ -1,3 +1,4 @@
+altair
 duckdb
 matplotlib
 numpy

@@ -74,3 +74,16 @@ def load_stints():
         "lapNumberAtBeginingOfStint", "designedLaps", "meanLapTime", "deg_slope", "meanTrackTemp", "meanAirTemp",
         "meanHumid", "Rainfall",
     ]].reset_index(drop=True)
+
+
+@st.cache_data
+def load_results():
+    """One row per driver and Grand Prix since 1950, always from data/."""
+    return _csv("Results").merge(_csv("Race")[["RaceID", "Year"]], on="RaceID")
+
+
+@st.cache_data
+def load_tyre_stints():
+    """Every stint since 2019 on Soft, Medium or Hard tyres, always from data/."""
+    stints = _csv("Stints")
+    return stints[stints["Compound"].isin(["Soft", "Medium", "Hard"])]

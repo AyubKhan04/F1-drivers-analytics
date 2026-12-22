@@ -2,6 +2,15 @@
 
 Formula 1 from 1950 to the end of the 2026 season, explored in two ways: an interactive Streamlit app and a Power BI report. Both read the same data, which a Python and SQL pipeline cleans and joins from public sources.
 
+## Key findings
+
+Calculated from every Grand Prix from 1950 to the end of the 2026 season. The app's first page shows the same findings as charts and recalculates them from the data.
+
+- **Pole position matters more than it used to.** The driver on pole won 44% of all races: 28% in the 1980s, but 56% in the 2020s.
+- **Races are mostly won from the front.** 67% of winners started first or second, and only 2.5% started outside the top ten.
+- **Cars rarely break down or crash out now.** 50% of starts ended in retirement in the 1980s, against 12% in the 2020s.
+- **Hard tyres last longest.** Since 2019 the typical stint is 26 laps on Hard, 19 on Medium and 14 on Soft. Teams choose tyres to suit their strategy, so this shows how tyres are used, not only how they wear.
+
 ## Authors
 
 - Ayub Khan ([@AyubKhan04](https://github.com/AyubKhan04))
@@ -12,6 +21,7 @@ The project began as "F1 Apex Vision Analytics", two Streamlit dashboards on Mon
 
 ## Streamlit app
 
+- **Key findings** (`findings.py`): the four findings above, with charts
 - **Driver careers** (`proj.py`): titles, points per entry, years active and nationality for every driver, with filters and a single-driver lookup
 - **Race stints and tyres** (`proj2.py`): grid against finish, stint length, tyre compounds, lap pace, temperature and tyre degradation for every race since 2019
 
