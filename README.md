@@ -61,6 +61,19 @@ You need [Power BI Desktop](https://www.microsoft.com/power-platform/products/po
 
 ## How it works
 
+```mermaid
+flowchart LR
+    f1db["F1DB<br/>results since 1950"] --> extract["Download<br/>Python"]
+    laps["TracingInsights<br/>laps and tyres since 2019"] --> extract
+    extract --> transform["Clean and join<br/>SQL in DuckDB"]
+    transform --> check["Check totals<br/>and missing data"]
+    check --> data[("Shared tables<br/>CSV files in data/")]
+    data --> app["Streamlit app"]
+    data --> bi["Power BI report"]
+```
+
+A daily job runs every step up to the shared tables, so the app stays current without manual work.
+
 ```
 pipeline/extract.py        downloads the raw CSV and JSON files
 pipeline/transform.py      runs sql/ in DuckDB and writes the star schema to data/
