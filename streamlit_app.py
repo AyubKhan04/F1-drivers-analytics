@@ -10,5 +10,6 @@ st.navigation([
     st.Page("proj.py", title="Driver careers", icon="🏎️", url_path="drivers"),
     st.Page("proj2.py", title="Race stints and tyres", icon="📊", url_path="stints"),
     st.Page("teammates.py", title="Teammates", icon="🤝", url_path="teammates"),
+    st.Page("strategy.py", title="Tyre strategy", icon="🛞", url_path="strategy"),
     st.Page("predictions.py", title="Podium predictions", icon="🔮", url_path="predictions"),
 ]).run()

@@ -75,7 +75,7 @@ SELECT race_id, car_number, CAST(CAST(lap AS DOUBLE) AS INTEGER) AS lap,
        CASE WHEN compound IN ('SOFT', 'MEDIUM', 'HARD', 'INTERMEDIATE', 'WET')
             THEN upper(compound[1]) || lower(compound[2:]) END AS compound,
        TRY_CAST(life AS DOUBLE) AS tyre_life, lower(fresh) = 'true' AS is_fresh,
-       status = '1' AS is_green,
+       status = '1' AS is_green, status,
        TRY_CAST(pin AS DOUBLE) IS NOT NULL OR TRY_CAST(pout AS DOUBLE) IS NOT NULL AS is_pit_lap,
        TRY_CAST(air AS DOUBLE) AS air_temp, TRY_CAST(track AS DOUBLE) AS track_temp,
        TRY_CAST(humidity AS DOUBLE) AS humidity, lower(rain) = 'true' AS is_rain

@@ -48,6 +48,11 @@ def problems(new, old, con):
         if lost:
             yield f"{name}: races missing that were there before: {sorted(lost)[:5]}"
 
+    strategy = pd.read_csv(DATA / "Strategy.csv")
+    lost = set(new["Stints"]["RaceID"]) - set(strategy["RaceID"])
+    if lost or strategy.duplicated(["RaceID", "DriverID"]).any():
+        yield f"Strategy: repeated rows, or races with tyre data but no stop counts: {sorted(lost)[:5]}"
+
     results = new["Results"].groupby("RaceID").agg(entries=("DriverID", "size"), wins=("IsWin", "sum"))
     odd = results[(results.entries < 10) | (results.wins < 1)]
     if len(odd):

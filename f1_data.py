@@ -144,3 +144,25 @@ def load_tyre_stints():
     """Every stint since 2019 on Soft, Medium or Hard tyres, always from data/."""
     stints = _csv("Stints")
     return stints[stints["Compound"].isin(["Soft", "Medium", "Hard"])]
+
+
+@st.cache_data
+def load_strategies():
+    """One row per classified finisher since 2019, with tyre stops and race conditions, always from data/."""
+    races = _csv("Race")[["RaceID", "Year", "Grand Prix", "Circuit", "Country"]]
+    teams = _csv("Constructor")[["ConstructorID", "Constructor"]].rename(columns={"Constructor": "Team"})
+    stints = _csv("Stints")
+    strategies = _csv("Strategy")
+    conditions = strategies[["RaceID", "Race Had Safety Car", "Race Had Red Flag"]].drop_duplicates()
+    results = _csv("Results")[["RaceID", "DriverID", "ConstructorID", "Grid", "Finish", "IsStart"]]
+    finishers = (
+        results[(results["IsStart"] == 1) & results["Finish"].notna()]
+        .merge(conditions, on="RaceID")
+        .merge(strategies[["RaceID", "DriverID", "Tyre Stops", "Safety Car Stops"]], on=["RaceID", "DriverID"], how="left")
+        .merge(races, on="RaceID")
+        .merge(_csv("Driver")[["DriverID", "Driver"]], on="DriverID")
+        .merge(teams, on="ConstructorID")
+    )
+    rain = stints.loc[stints["Compound"].isin(["Intermediate", "Wet"]), "RaceID"]
+    finishers["Race Was Wet"] = finishers["RaceID"].isin(rain).astype(int)
+    return finishers.sort_values(["RaceID", "Finish"], ignore_index=True)

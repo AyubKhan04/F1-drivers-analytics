@@ -57,6 +57,11 @@ EXPORTS = {
         FROM fact_stint ORDER BY 1, 2, 5""",
     "Tyre Age": """SELECT race_id AS RaceID, compound AS Compound, stint_lap AS "Lap of Stint",
         laps AS "Lap Count", time_lost AS "Time Lost Total" FROM fact_tyre_age ORDER BY 1, 2, 3""",
+    # Used by the Streamlit app only, so it is not in the Power BI model.
+    "Strategy": """SELECT race_id AS RaceID, driver_id AS DriverID, tyre_stops AS "Tyre Stops",
+        neutral_stops AS "Safety Car Stops", red_flag_changes AS "Red Flag Changes",
+        had_safety_car AS "Race Had Safety Car", had_red_flag AS "Race Had Red Flag"
+        FROM fact_strategy ORDER BY 1, 2""",
 }
 
 
@@ -90,7 +95,8 @@ def main():
     trend = pd.DataFrame([(race, race_lap_trend(laps)) for race, laps in clean.groupby("race_id")],
                          columns=["race_id", "fuel_slope"]).dropna()
     con.execute("CREATE OR REPLACE TABLE lap_trend AS SELECT * FROM trend")
-    con.execute((ROOT / "sql" / "03_stints.sql").read_text())
+    for name in ("03_stints.sql", "04_strategy.sql"):
+        con.execute((ROOT / "sql" / name).read_text())
 
     out = ROOT / "data"
     out.mkdir(exist_ok=True)
