@@ -1,0 +1,76 @@
+"""Data for the dashboards: MongoDB when MONGODB_URI is set, otherwise the CSV files in data/."""
+import os
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+DATA = Path(__file__).resolve().parent / "data"
+SOURCES = (
+    "Data: [F1DB](https://github.com/f1db/f1db) (CC BY 4.0) and "
+    "[TracingInsights](https://github.com/TracingInsights) (MIT and Apache 2.0), cleaned and joined for this project. "
+    "Unofficial, and not associated with Formula 1."
+)
+
+
+def _mongo(collection):
+    from pymongo import MongoClient
+
+    client = MongoClient(os.environ["MONGODB_URI"])
+    return pd.DataFrame(list(client["mydatabase"][collection].find({}, {"_id": 0})))
+
+
+def _csv(table):
+    return pd.read_csv(DATA / f"{table}.csv")
+
+
+@st.cache_data
+def load_drivers():
+    """One row per driver who has entered a Grand Prix."""
+    if os.environ.get("MONGODB_URI"):
+        return _mongo("mycollection")
+    results = _csv("Results").merge(_csv("Race")[["RaceID", "Year"]], on="RaceID")
+    careers = results.groupby("DriverID").agg(
+        Seasons=("Year", lambda years: sorted(int(year) for year in years.unique())),
+        Race_Entries=("RaceID", "nunique"),
+        Race_Wins=("IsWin", "sum"),
+        Pole_Positions=("IsPole", "sum"),
+        Podiums=("IsPodium", "sum"),
+        Points=("Race Points", "sum"),
+    )
+    careers["Points_Per_Entry"] = (careers["Points"] / careers["Race_Entries"]).round(2)
+    careers["Years_Active"] = careers["Seasons"].str.len()
+    drivers = _csv("Driver")[["DriverID", "Driver", "Nationality", "Career Titles"]]
+    drivers = drivers.rename(columns={"Career Titles": "Championships"})
+    return drivers.merge(careers, on="DriverID").drop(columns="DriverID").sort_values("Driver", ignore_index=True)
+
+
+@st.cache_data
+def load_stints():
+    """One row per tyre stint, newest race first."""
+    if os.environ.get("MONGODB_URI"):
+        return _mongo("mycollection2")
+    races = _csv("Race")
+    races["EventName"] = races["Year"].astype(str) + " " + races["Grand Prix"]
+    results = _csv("Results")[["RaceID", "DriverID", "Grid", "Finish"]].drop_duplicates(["RaceID", "DriverID"])
+    stints = (
+        _csv("Stints")
+        .merge(races[["RaceID", "EventName", "Race Laps"]], on="RaceID")
+        .merge(results, on=["RaceID", "DriverID"], how="left")
+        .merge(_csv("Driver")[["DriverID", "Driver"]], on="DriverID")
+        .merge(_csv("Constructor")[["ConstructorID", "Constructor"]], on="ConstructorID")
+        .sort_values(["RaceID", "Finish", "Stint"], ascending=[False, True, True])
+    )
+    stints["TyreAge"] = stints["Start Tyre Age"] + stints["Stint Laps"] - 1
+    stints["Rainfall"] = stints["IsRain"].map({0: "Dry", 1: "Rain"})
+    stints = stints.rename(columns={
+        "Constructor": "Team", "Grid": "GridPosition", "Finish": "Position", "Stint Laps": "StintLen",
+        "Start Lap": "lapNumberAtBeginingOfStint", "Race Laps": "designedLaps", "Deg Slope": "deg_slope",
+        "Average Clean Lap": "meanLapTime", "Track Temp": "meanTrackTemp", "Air Temp": "meanAirTemp",
+        "Humidity": "meanHumid",
+    })
+    return stints[[
+        "EventName", "Driver", "Team", "Stint", "Compound", "GridPosition", "Position", "StintLen", "TyreAge",
+        "lapNumberAtBeginingOfStint", "designedLaps", "meanLapTime", "deg_slope", "meanTrackTemp", "meanAirTemp",
+        "meanHumid", "Rainfall",
+    ]].reset_index(drop=True)

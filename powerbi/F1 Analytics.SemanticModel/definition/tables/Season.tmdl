@@ -1,0 +1,32 @@
+table Season
+	lineageTag: 653aa24c-edc5-550d-896d-8b6900c7bd06
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fdc1e60-326e-5c30-9329-50a522031758
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Decade
+		dataType: string
+		lineageTag: 16639cb5-61a0-5f66-8ead-ff2fb52af139
+		summarizeBy: none
+		sourceColumn: Decade
+
+		annotation SummarizationSetBy = User
+
+	partition Season = m
+		mode: import
+		source =
+				let
+				    Packed = "Rc27bcNAEADRXLUw4O7d/nI3oVCQ2YDVPyCsj7hJBi+b5/X6O36u9+v3ekjZeXQ+TYEKB5zQoMOACWvT++aLAhUOOKFBhwET1mb0LRYFKhxwQoMOAyaszexbLgpUOOCEBh0GTFib1bdaFKhwwAkNOgyYsG7qeZ5H558CFQ44oUGHARPWpvRNFgUqHHBCgw4DJqxN7ZsuClQ44IQG/eYX",
+				    Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+				    Csv = Csv.Document(Unpacked, [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Year", Int64.Type}, {"Decade", type text}}, "en-US")
+				in
+				    Typed

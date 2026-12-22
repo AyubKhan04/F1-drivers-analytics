@@ -2,23 +2,15 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-from pymongo import MongoClient
 
-# MongoDB connection
-client = MongoClient("mongodb://localhost:27017/")
-db = client["mydatabase"]  # Replace with your database name
-collection = db["mycollection2"]
-
-# Load data from MongoDB
-data = list(collection.find())
-df = pd.DataFrame(data)
-
-# Clean up the DataFrame
-df.drop(columns=["_id"], inplace=True, errors="ignore")  # Remove MongoDB's ObjectId column if present
+from f1_data import SOURCES, load_stints
 
 # Streamlit app configuration
 st.set_page_config(page_title="Event Data Analytics", layout="wide")
 st.title("📊 Event Data Analytics Dashboard")
+
+# Load data
+df = load_stints()
 
 # Sidebar navigation
 st.sidebar.title("Navigation")
@@ -26,7 +18,7 @@ page = st.sidebar.radio("Go to", ["Dataset Overview", "Analytics Dashboard", "Co
 
 if page == "Dataset Overview":
     st.header("Dataset Overview")
-    st.write("Explore the event dataset loaded from MongoDB.")
+    st.write("Every race tyre stint since 2019.")
 
     # Display the dataset
     st.write(df)
@@ -59,6 +51,10 @@ elif page == "Analytics Dashboard":
         (df["Driver"].isin(selected_driver))
     ]
 
+    if filtered_df.empty:
+        st.warning("No stints match these filters.")
+        st.stop()
+
     st.subheader(f"Filtered Dataset: {selected_event}")
     st.write(filtered_df)
 
@@ -80,14 +76,14 @@ elif page == "Analytics Dashboard":
     # Visualization: Stint Length Distribution
     st.subheader("Stint Length Distribution")
     fig, ax = plt.subplots(figsize=(10, 6))
-    sns.histplot(filtered_df["StintLen"], bins=10, kde=True, ax=ax, color="blue")
+    sns.histplot(filtered_df["StintLen"], bins=10, kde=filtered_df["StintLen"].nunique() > 1, ax=ax, color="blue")
     ax.set_title("Stint Length Distribution")
     st.pyplot(fig)
 
     # Visualization: Tyre Compound Analysis
     st.subheader("Tyre Compound Analysis")
     fig, ax = plt.subplots(figsize=(10, 6))
-    sns.boxplot(data=filtered_df, x="Compound", y="Position", palette="Set3", ax=ax)
+    sns.boxplot(data=filtered_df, x="Compound", y="Position", hue="Compound", palette="Set3", legend=False, ax=ax)
     ax.set_title("Tyre Compound vs. Race Position")
     st.pyplot(fig)
 
@@ -106,11 +102,16 @@ elif page == "Analytics Dashboard":
     ax.set_title("Track vs. Air Temperature")
     st.pyplot(fig)
 
-    # New Visualization: Fuel Efficiency Trends
-    st.subheader("Fuel Efficiency Trends")
+    # New Visualization: Lap Pace Across Stints
+    st.subheader("Lap Pace Across Stints")
+    st.caption("Average clean lap in each stint. Cars usually get quicker as they burn fuel.")
     fig, ax = plt.subplots(figsize=(10, 6))
-    sns.lineplot(data=filtered_df, x="lapNumberAtBeginingOfStint", y="fuel_slope", hue="Driver", ax=ax)
-    ax.set_title("Fuel Efficiency Across Stints")
+    sns.lineplot(data=filtered_df, x="lapNumberAtBeginingOfStint", y="meanLapTime", hue="Driver", marker="o", ax=ax)
+    ax.set_xlabel("Lap the stint began")
+    ax.set_ylabel("Average clean lap (seconds)")
+    ax.set_title("Lap Pace Across Stints")
+    if ax.get_legend():
+        sns.move_legend(ax, "upper left", bbox_to_anchor=(1, 1))
     st.pyplot(fig)
 
     # New Visualization: Temperature Impact on Stint Performance
@@ -120,28 +121,38 @@ elif page == "Analytics Dashboard":
     ax.set_title("Track Temperature vs. Stint Length (with Degradation Slope)")
     st.pyplot(fig)
 
-    # New Visualization: Position vs. Designed Laps
-    st.subheader("Position vs. Designed Laps")
-    fig, ax = plt.subplots(figsize=(10, 6))
-    sns.barplot(data=filtered_df, x="Position", y="designedLaps", hue="Team", ax=ax, palette="coolwarm")
-    ax.set_title("Position vs. Designed Laps per Team")
-    st.pyplot(fig)
+    # New Visualization: Places Gained
+    st.subheader("Places Gained From Grid to Finish")
+    finishers = filtered_df.dropna(subset=["GridPosition", "Position"]).drop_duplicates("Driver")
+    if finishers.empty:
+        st.info("None of the selected drivers has both a grid place and a classified finish.")
+    else:
+        finishers = finishers.assign(PlacesGained=finishers["GridPosition"] - finishers["Position"])
+        fig, ax = plt.subplots(figsize=(10, 6))
+        sns.barplot(data=finishers.sort_values("PlacesGained", ascending=False), x="PlacesGained", y="Driver", ax=ax)
+        ax.set_xlabel("Places gained")
+        ax.set_ylabel("")
+        ax.set_title("Places Gained From Grid to Finish")
+        st.pyplot(fig)
 
 elif page == "Conclusions":
     st.header("Conclusions and Insights")
-    st.write("""
-    Key insights and takeaways from the analytics:
-    - **Grid Position vs. Race Position**: Drivers starting in lower grid positions tend to finish lower, but some compounds show better recovery potential.
-    - **Stint Length Analysis**: Longer stints are more likely with harder compounds, as degradation rates (deg_slope) are lower.
-    - **Tyre Compound Trends**: Harder compounds tend to result in higher average positions, while softer compounds lead to lower positions but are effective in shorter stints.
-    - **Temperature Impact**: Higher track temperatures negatively impact stint length, especially for softer compounds.
-    - **Fuel Efficiency**: Certain drivers show steeper fuel consumption slopes, indicating opportunities for optimizing strategies.
-    - **Team Performance**: Specific teams demonstrate consistent lap designs that align with their positions.
-    
-    These insights can help teams and drivers refine strategies for compound selection, stint management, and overall race performance optimization.
+    dry = df[df["Compound"].isin(["Soft", "Medium", "Hard"])]
+    length = dry.groupby("Compound")["StintLen"].median()
+    wear = dry.groupby("Compound")["deg_slope"].median()
+    entries = df.drop_duplicates(["EventName", "Driver"])
+    grid_link = entries["GridPosition"].corr(entries["Position"])
+    heat_link = dry["meanTrackTemp"].corr(dry["StintLen"])
+    st.write(f"""
+    Calculated from {len(df):,} stints in {df["EventName"].nunique()} races:
+    - **Grid Position vs. Race Position**: The correlation between grid place and finishing place is {grid_link:.2f} (1 would mean the order never changes).
+    - **Stint Length**: The median stint is {length["Hard"]:.0f} laps on Hard tyres, {length["Medium"]:.0f} on Medium and {length["Soft"]:.0f} on Soft.
+    - **Tyre Degradation**: In a typical stint, each extra lap of tyre age costs {wear["Hard"]:.3f} seconds on Hard, {wear["Medium"]:.3f} on Medium and {wear["Soft"]:.3f} on Soft, after allowing for fuel burn.
+    - **Temperature Impact**: The correlation between track temperature and stint length is {heat_link:.2f} (0 would mean no link).
+
+    Teams choose tyres to suit each race, so these figures describe what happened and do not prove cause.
     """)
 
-    # Summary Visualization: Correlation Heatmap
     # Summary Visualization: Correlation Heatmap
     st.subheader("Feature Correlation Heatmap")
     fig, ax = plt.subplots(figsize=(12, 8))
@@ -157,5 +168,6 @@ elif page == "Conclusions":
 
 # Footer
 st.markdown("---")
-st.markdown("**📊 Powered by MongoDB, Pandas, Seaborn, and Streamlit**")
+st.markdown("**📊 Powered by Pandas, Seaborn, and Streamlit**")
+st.caption(SOURCES)
 st.markdown("_Designed for Advanced Event Analytics Enthusiasts_")

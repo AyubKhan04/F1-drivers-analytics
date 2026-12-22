@@ -1,0 +1,863 @@
+DriverID,Driver,Code,Nationality,First Season,Last Season,Years Active,Career Titles
+1,Adolf Brudes,BRU,Germany,1952,1952,1,0
+2,Adolfo Schwelm Cruz,SCH,Argentina,1953,1953,1,0
+3,Adrián Campos,CAM,Spain,1987,1988,2,0
+4,Adrian Sutil,SUT,Germany,2007,2014,7,0
+5,Aguri Suzuki,SUZ,Japan,1988,1995,8,0
+6,Al Herman,HER,United States of America,1955,1960,5,0
+7,Al Keller,KEL,United States of America,1955,1959,5,0
+8,Al Pease,PEA,Canada,1967,1969,3,0
+9,Alain de Changy,DEC,Belgium,1959,1959,1,0
+10,Alain Prost,PRO,France,1980,1993,13,4
+11,Alan Brown,BRO,United Kingdom,1952,1954,3,0
+12,Alan Jones,JON,Australia,1975,1986,10,1
+13,Alan Rees,REE,United Kingdom,1966,1967,2,0
+14,Alan Rollinson,ROL,United Kingdom,1965,1965,1,0
+15,Alan Stacey,STA,United Kingdom,1958,1960,3,0
+16,Albert Scherrer,SCH,Switzerland,1953,1953,1,0
+17,Alberto Ascari,ASC,Italy,1950,1955,6,2
+18,Alberto Colombo,COL,Italy,1978,1978,1,0
+19,Alberto Crespo,CRE,Argentina,1952,1952,1,0
+20,Alberto Rodriguez Larreta,ROD,Argentina,1960,1960,1,0
+21,Alberto Uria,URI,Uruguay,1955,1956,2,0
+22,Aldo Gordini,GOR,France,1951,1951,1,0
+23,Alejandro de Tomaso,DET,Argentina,1957,1959,2,0
+24,Alessandro Nannini,NAN,Italy,1986,1990,5,0
+25,Alessandro Pesenti-Rossi,PES,Italy,1976,1976,1,0
+26,Alex Caffi,CAF,Italy,1986,1992,7,0
+27,Alex Ribeiro,RIB,Brazil,1976,1979,3,0
+28,Alex Soler-Roig,SOL,Spain,1970,1972,3,0
+29,Alex Yoong,YOO,Malaysia,2001,2002,2,0
+30,Alex Zanardi,ZAN,Italy,1991,1999,5,0
+31,Alexander Albon,ALB,Thailand,2019,2026,7,0
+32,Alexander Rossi,RSI,United States of America,2015,2015,1,0
+33,Alexander Wurz,WUR,Austria,1997,2007,6,0
+34,Alfonso de Portago,DEP,Spain,1956,1957,2,0
+35,Alfonso Thiele,THI,United States of America,1960,1960,1,0
+36,Alfredo Pián,PIA,Argentina,1950,1950,1,0
+37,Allan McNish,MCN,United Kingdom,2002,2002,1,0
+38,Allen Berg,BER,Canada,1986,1986,1,0
+39,André Guelfi,GUE,France,1958,1958,1,0
+40,André Lotterer,LOT,Germany,2014,2014,1,0
+41,André Milhoux,MIL,Belgium,1956,1956,1,0
+42,André Pilette,PIL,Belgium,1951,1964,7,0
+43,André Simon,SIM,France,1951,1957,5,0
+44,André Testut,TES,Monaco,1958,1959,2,0
+45,Andrea Chiesa,CHI,Switzerland,1992,1992,1,0
+46,Andrea de Adamich,DEA,Italy,1968,1973,5,0
+47,Andrea de Cesaris,DEC,Italy,1980,1994,15,0
+48,Andrea Montermini,MON,Italy,1994,1996,3,0
+49,Andy Linden,LIN,United States of America,1951,1957,7,0
+50,Andy Sutcliffe,SUT,United Kingdom,1977,1977,1,0
+51,Anthony Davidson,DAV,United Kingdom,2002,2008,4,0
+52,Anthony Joseph Foyt,FOY,United States of America,1958,1960,3,0
+53,Antonio Creus,CRE,Spain,1960,1960,1,0
+54,Antonio Giovinazzi,GIO,Italy,2017,2021,4,0
+55,Antônio Pizzonia,PIZ,Brazil,2003,2005,3,0
+56,Archie Scott Brown,SCO,United Kingdom,1956,1956,1,0
+57,Art Bisch,BIS,United States of America,1958,1958,1,0
+58,Art Cross,CRO,United States of America,1952,1955,4,0
+59,Arthur Legat,LEG,Belgium,1952,1953,2,0
+60,Arthur Owen,OWE,United Kingdom,1960,1960,1,0
+61,Arturo Merzario,MER,Italy,1972,1979,8,0
+62,Arvid Lindblad,LIN,United Kingdom,2026,2026,1,0
+63,Asdrúbal Fontes Bayardo,FON,Uruguay,1959,1959,1,0
+64,Ayrton Senna,SEN,Brazil,1984,1994,11,3
+65,Basil van Rooyen,VAN,South Africa,1968,1969,2,0
+66,Bayliss Levrett,LEV,United States of America,1950,1950,1,0
+67,Ben Pon,PON,Netherlands,1962,1962,1,0
+68,Beppe Gabbiani,GAB,Italy,1978,1981,2,0
+69,Bernard Collomb,COL,France,1961,1964,4,0
+70,Bernard de Dryver,DED,Belgium,1977,1978,2,0
+71,Bernd Schneider,SCH,Germany,1988,1990,3,0
+72,Bernie Ecclestone,ECC,United Kingdom,1958,1958,1,0
+73,Bertil Roos,ROO,Sweden,1974,1974,1,0
+74,Bertrand Gachot,GAC,France,1989,1995,6,0
+75,Bill Aston,AST,United Kingdom,1952,1952,1,0
+76,Bill Brack,BRA,Canada,1968,1972,3,0
+77,Bill Cantrell,CAN,United States of America,1950,1950,1,0
+78,Bill Cheesbourg,CHE,United States of America,1957,1959,3,0
+79,Bill Holland,HOL,United States of America,1950,1953,2,0
+80,Bill Homeier,HOM,United States of America,1954,1960,3,0
+81,Bill Mackey,MAC,United States of America,1951,1951,1,0
+82,Bill Moss,MOS,United Kingdom,1959,1959,1,0
+83,Bill Schindler,SCH,United States of America,1950,1952,3,0
+84,Bill Vukovich,VUK,United States of America,1951,1955,5,0
+85,Bill Whitehouse,WHI,United Kingdom,1954,1954,1,0
+86,Billy Garrett,GAR,United States of America,1956,1958,2,0
+87,Birabongse Bhanudej,BIR,Thailand,1950,1954,5,0
+88,Bob Anderson,AND,United Kingdom,1963,1967,5,0
+89,Bob Bondurant,BON,United States of America,1965,1966,2,0
+90,Bob Christie,CHR,United States of America,1956,1960,5,0
+91,Bob Drake,DRA,United States of America,1960,1960,1,0
+92,Bob Evans,EVA,United Kingdom,1975,1976,2,0
+93,Bob Gerard,GER,United Kingdom,1950,1957,6,0
+94,Bob Said,SAI,United States of America,1959,1959,1,0
+95,Bob Scott,SCO,United States of America,1952,1954,3,0
+96,Bob Sweikert,SWE,United States of America,1952,1956,5,0
+97,Bob Veith,VEI,United States of America,1956,1960,5,0
+98,Bobby Ball,BAL,United States of America,1951,1952,2,0
+99,Bobby Grim,GRI,United States of America,1959,1960,2,0
+100,Bobby Rahal,RAH,United States of America,1978,1978,1,0
+101,Bobby Unser,UNS,United States of America,1968,1968,1,0
+102,Boy Hayje,HAY,Netherlands,1976,1977,2,0
+103,Brausch Niemann,NIE,South Africa,1963,1965,2,0
+104,Brendon Hartley,HAR,New Zealand,2017,2018,2,0
+105,Brett Lunger,LUN,United States of America,1975,1978,4,0
+106,Brian Gubby,GUB,United Kingdom,1965,1965,1,0
+107,Brian Hart,HAR,United Kingdom,1967,1967,1,0
+108,Brian Henton,HEN,United Kingdom,1975,1982,4,0
+109,Brian McGuire,MCG,Australia,1977,1977,1,0
+110,Brian Naylor,NAY,United Kingdom,1957,1961,5,0
+111,Brian Redman,RED,United Kingdom,1967,1974,7,0
+112,Brian Shawe-Taylor,SHA,United Kingdom,1950,1951,2,0
+113,Bruce Halford,HAL,United Kingdom,1956,1960,4,0
+114,Bruce Johnstone,JOH,South Africa,1962,1962,1,0
+115,Bruce Kessler,KES,United States of America,1958,1958,1,0
+116,Bruce McLaren,MCL,New Zealand,1958,1970,13,0
+117,Bruno Giacomelli,GIA,Italy,1977,1990,8,0
+118,Bruno Senna,SEN,Brazil,2010,2012,3,0
+119,Bud Tingelstad,TIN,United States of America,1960,1960,1,0
+120,Cal Niday,NID,United States of America,1953,1955,3,0
+121,Carel Godin de Beaufort,DEB,Netherlands,1957,1964,8,0
+122,Carl Forberg,FOR,United States of America,1951,1951,1,0
+123,Carl Scarborough,SCA,United States of America,1951,1953,2,0
+124,Carlo Facetti,FAC,Italy,1974,1974,1,0
+125,Carlo Franchi,FRA,Italy,1978,1978,1,0
+126,Carlos Menditéguy,MEN,Argentina,1953,1960,7,0
+127,Carlos Pace,PAC,Brazil,1972,1977,6,0
+128,Carlos Reutemann,REU,Argentina,1972,1982,11,0
+129,Carlos Sainz Jr.,SAI,Spain,2015,2026,12,0
+130,Carroll Shelby,SHE,United States of America,1958,1959,2,0
+131,Cecil Green,GRE,United States of America,1950,1951,2,0
+132,Cesare Perdisa,PER,Italy,1955,1957,3,0
+133,Charles de Tornaco,DET,Belgium,1952,1953,2,0
+134,Charles Leclerc,LEC,Monaco,2018,2026,9,0
+135,Charles Pic,PIC,France,2012,2013,2,0
+136,Charles Pozzi,POZ,France,1950,1950,1,0
+137,Chet Miller,MIL,United States of America,1951,1952,2,0
+138,Chico Landi,LAN,Brazil,1951,1956,4,0
+139,Chico Serra,SER,Brazil,1981,1983,3,0
+140,Chris Amon,AMO,New Zealand,1963,1976,14,0
+141,Chris Bristow,BRI,United Kingdom,1959,1960,2,0
+142,Chris Craft,CRA,United Kingdom,1971,1971,1,0
+143,Chris Irwin,IRW,United Kingdom,1966,1967,2,0
+144,Chris Lawrence,LAW,United Kingdom,1966,1966,1,0
+145,Christian Danner,DAN,Germany,1985,1989,4,0
+146,Christian Fittipaldi,FIT,Brazil,1992,1994,3,0
+147,Christian Goethals,GOE,Belgium,1958,1958,1,0
+148,Christian Klien,KLI,Austria,2004,2010,4,0
+149,Christijan Albers,ALB,Netherlands,2005,2007,3,0
+150,Chuck Arnold,ARN,United States of America,1959,1959,1,0
+151,Chuck Daigh,DAI,United States of America,1960,1960,1,0
+152,Chuck Stevenson,STE,United States of America,1951,1960,5,0
+153,Chuck Weyant,WEY,United States of America,1955,1959,4,0
+154,Claudio Langes,LAN,Italy,1990,1990,1,0
+155,Clay Regazzoni,REG,Switzerland,1970,1980,11,0
+156,Clemar Bucci,BUC,Argentina,1954,1955,2,0
+157,Clemente Biondetti,BIO,Italy,1950,1950,1,0
+158,Cliff Allison,ALL,United Kingdom,1958,1961,4,0
+159,Cliff Griffith,GRI,United States of America,1951,1956,3,0
+160,Clive Puzey,PUZ,Zimbabwe,1965,1965,1,0
+161,Colin Chapman,CHA,United Kingdom,1956,1956,1,0
+162,Colin Davis,DAV,United Kingdom,1959,1959,1,0
+163,Conny Andersson,AND,Sweden,1976,1977,2,0
+164,Consalvo Sanesi,SAN,Italy,1950,1951,2,0
+165,Corrado Fabi,FAB,Italy,1983,1984,2,0
+166,Cristiano da Matta,DAM,Brazil,2003,2004,2,0
+167,Cuth Harrison,HAR,United Kingdom,1950,1950,1,0
+168,Damien Magee,MAG,United Kingdom,1975,1976,2,0
+169,Damon Hill,HIL,United Kingdom,1992,1999,8,1
+170,Dan Gurney,GUR,United States of America,1959,1970,11,0
+171,Daniel Ricciardo,RIC,Australia,2011,2024,14,0
+172,Daniil Kvyat,KVY,Russia,2014,2020,6,0
+173,Danny Kladis,KLA,United States of America,1954,1954,1,0
+174,Danny Ongais,ONG,United States of America,1977,1978,2,0
+175,Danny Sullivan,SUL,United States of America,1983,1983,1,0
+176,Dave Charlton,CHA,South Africa,1965,1975,9,0
+177,Dave Morgan,MOR,United Kingdom,1975,1975,1,0
+178,David Brabham,BRA,Australia,1990,1994,2,0
+179,David Coulthard,COU,United Kingdom,1994,2008,15,0
+180,David Hampshire,HAM,United Kingdom,1950,1950,1,0
+181,David Hobbs,HOB,United Kingdom,1967,1974,4,0
+182,David Kennedy,KEN,Ireland,1980,1980,1,0
+183,David Murray,MUR,United Kingdom,1950,1952,3,0
+184,David Piper,PIP,United Kingdom,1959,1960,2,0
+185,David Prophet,PRO,United Kingdom,1963,1965,2,0
+186,David Purley,PUR,United Kingdom,1973,1977,3,0
+187,David Walker,WAL,Australia,1971,1972,2,0
+188,Dempsey Wilson,WIL,United States of America,1958,1960,2,0
+189,Dennis Poore,POO,United Kingdom,1952,1952,1,0
+190,Dennis Taylor,TAY,United Kingdom,1959,1959,1,0
+191,Denny Hulme,HUL,New Zealand,1965,1974,10,1
+192,Derek Bell,BEL,United Kingdom,1968,1974,6,0
+193,Derek Daly,DAL,Ireland,1978,1982,5,0
+194,Derek Warwick,WAR,United Kingdom,1981,1993,11,0
+195,Desiré Wilson,WIL,South Africa,1980,1980,1,0
+196,Desmond Titterington,TIT,United Kingdom,1956,1956,1,0
+197,Dick Gibson,GIB,United Kingdom,1957,1958,2,0
+198,Dick Rathmann,RAT,United States of America,1950,1960,5,0
+199,Didier Pironi,PIR,France,1978,1982,5,0
+200,Dieter Quester,QUE,Austria,1969,1974,2,0
+201,Divina Galica,GAL,United Kingdom,1976,1978,2,0
+202,Domenico Schiattarella,SCH,Italy,1994,1995,2,0
+203,Don Beauman,BEA,United Kingdom,1954,1954,1,0
+204,Don Branson,BRA,United States of America,1959,1960,2,0
+205,Don Edmunds,EDM,United States of America,1957,1957,1,0
+206,Don Freeland,FRE,United States of America,1953,1960,8,0
+207,Dorino Serafini,SER,Italy,1950,1950,1,0
+208,Doug Serrurier,SER,South Africa,1962,1965,3,0
+209,Dries van der Lof,VAN,Netherlands,1952,1952,1,0
+210,Duane Carter,CAR,United States of America,1950,1960,8,0
+211,Duke Dinsmore,DIN,United States of America,1950,1956,4,0
+212,Duke Nalon,NAL,United States of America,1951,1953,3,0
+213,Duncan Hamilton,HAM,United Kingdom,1951,1953,3,0
+214,Ed Elisian,ELI,United States of America,1954,1958,5,0
+215,Eddie Cheever,CHE,United States of America,1978,1989,11,0
+216,Eddie Irvine,IRV,United Kingdom,1993,2002,10,0
+217,Eddie Johnson,JOH,United States of America,1952,1960,9,0
+218,Eddie Keizan,KEI,South Africa,1973,1975,3,0
+219,Eddie Russo,RUS,United States of America,1955,1960,4,0
+220,Eddie Sachs,SAC,United States of America,1957,1960,4,0
+221,Edgar Barth,BAR,Germany,1953,1964,5,0
+222,Eitel Cantoni,CAN,Uruguay,1952,1952,1,0
+223,Élie Bayol,BAY,France,1952,1956,5,0
+224,Elio de Angelis,DEA,Italy,1979,1986,8,0
+225,Eliseo Salazar,SAL,Chile,1981,1983,3,0
+226,Elmer George,GEO,United States of America,1957,1957,1,0
+227,Emanuele Naspetti,NAS,Italy,1992,1993,2,0
+228,Emanuele Pirro,PIR,Italy,1989,1991,3,0
+229,Emerson Fittipaldi,FIT,Brazil,1970,1980,11,2
+230,Emilio de Villota,DEV,Spain,1976,1982,4,0
+231,Emilio Zapico,ZAP,Spain,1976,1976,1,0
+232,Emmanuel de Graffenried,DEG,Switzerland,1950,1956,6,0
+233,Enrico Bertaggia,BER,Italy,1989,1992,2,0
+234,Enrique Bernoldi,BER,Brazil,2001,2002,2,0
+235,Eppie Wietzes,WIE,Canada,1967,1974,2,0
+236,Éric Bernard,BER,France,1989,1994,4,0
+237,Eric Brandon,BRA,United Kingdom,1952,1954,2,0
+238,Eric Thompson,THO,United Kingdom,1952,1952,1,0
+239,Eric van de Poele,VAN,Belgium,1991,1992,2,0
+240,Érik Comas,COM,France,1991,1994,4,0
+241,Ernesto Brambilla,BRA,Italy,1963,1969,2,0
+242,Ernesto Prinoth,PRI,Italy,1962,1962,1,0
+243,Ernie McCoy,MCC,United States of America,1953,1954,2,0
+244,Ernie Pieterse,PIE,South Africa,1962,1965,3,0
+245,Ernst Klodwig,KLO,Germany,1952,1953,2,0
+246,Ernst Loof,LOO,Germany,1953,1953,1,0
+247,Erwin Bauer,BAU,Germany,1953,1953,1,0
+248,Esteban Gutiérrez,GUT,Mexico,2013,2016,3,0
+249,Esteban Ocon,OCO,France,2016,2026,10,0
+250,Esteban Tuero,TUE,Argentina,1998,1998,1,0
+251,Ettore Chimeri,CHI,Venezuela,1960,1960,1,0
+252,Eugène Chaboud,CHA,France,1950,1951,2,0
+253,Eugène Martin,MAR,France,1950,1950,1,0
+254,Eugenio Castellotti,CAS,Italy,1955,1957,3,0
+255,Fabrizio Barbazza,BAR,Italy,1991,1993,2,0
+256,Felice Bonetto,BON,Italy,1950,1953,4,0
+257,Felipe Massa,MAS,Brazil,2002,2017,15,0
+258,Felipe Nasr,NAS,Brazil,2015,2016,2,0
+259,Fernando Alonso,ALO,Spain,2001,2026,23,2
+260,Franck Lagorce,LAG,France,1994,1994,1,0
+261,Franck Montagny,MON,France,2006,2006,1,0
+262,Franco Colapinto,COL,Argentina,2024,2026,3,0
+263,Franco Comotti,COM,Italy,1950,1952,2,0
+264,Franco Forini,FOR,Switzerland,1987,1987,1,0
+265,Franco Rol,ROL,Italy,1950,1952,3,0
+266,François Cevert,CEV,France,1969,1973,5,0
+267,François Hesnault,HES,France,1984,1985,2,0
+268,François Mazet,MAZ,France,1971,1971,1,0
+269,François Migault,MIG,France,1972,1975,3,0
+270,François Picard,PIC,France,1958,1958,1,0
+271,Frank Armi,ARM,United States of America,1954,1954,1,0
+272,Frank Dochnal,DOC,United States of America,1963,1963,1,0
+273,Frank Gardner,GAR,Australia,1964,1968,3,0
+274,Fred Agabashian,AGA,United States of America,1950,1957,8,0
+275,Fred Gamble,GAM,United States of America,1960,1960,1,0
+276,Fred Wacker,WAC,United States of America,1953,1954,2,0
+277,Fritz d'Orey,D'O,Brazil,1959,1959,1,0
+278,Fritz Riess,RIE,Germany,1952,1952,1,0
+279,Gabriel Bortoleto,BOR,Brazil,2025,2026,2,0
+280,Gabriele Tarquini,TAR,Italy,1987,1995,7,0
+281,Gaetano Starrabba,STA,Italy,1961,1961,1,0
+282,Gary Brabham,BRA,Australia,1990,1990,1,0
+283,Gastón Mazzacane,MAZ,Argentina,2000,2001,2,0
+284,Gene Force,FOR,United States of America,1951,1960,2,0
+285,Gene Hartley,HAR,United States of America,1950,1960,8,0
+286,Geoff Lees,LEE,United Kingdom,1978,1982,4,0
+287,Geoffrey Crossley,CRO,United Kingdom,1950,1950,1,0
+288,George Abecassis,ABE,United Kingdom,1951,1952,2,0
+289,George Amick,AMI,United States of America,1958,1958,1,0
+290,George Connor,CON,United States of America,1950,1952,3,0
+291,George Constantine,CON,United States of America,1959,1959,1,0
+292,George Eaton,EAT,Canada,1969,1971,3,0
+293,George Follmer,FOL,United States of America,1973,1973,1,0
+294,George Fonder,FON,United States of America,1952,1954,2,0
+295,George Russell,RUS,United Kingdom,2019,2026,8,0
+296,Georges Berger,BER,Belgium,1953,1954,2,0
+297,Georges Grignard,GRI,France,1951,1951,1,0
+298,Gérard Larrousse,LAR,France,1974,1974,1,0
+299,Gerhard Berger,BER,Austria,1984,1997,14,0
+300,Gerhard Mitter,MIT,Germany,1963,1969,6,0
+301,Gerino Gerini,GER,Italy,1956,1958,2,0
+302,Gerry Ashmore,ASH,United Kingdom,1961,1962,2,0
+303,Giacomo Russo,RUS,Italy,1964,1966,3,0
+304,Giancarlo Baghetti,BAG,Italy,1961,1967,7,0
+305,Giancarlo Fisichella,FIS,Italy,1996,2009,14,0
+306,Gianfranco Brancatelli,BRA,Italy,1979,1979,1,0
+307,Gianmaria Bruni,BRU,Italy,2004,2004,1,0
+308,Gianni Morbidelli,MOR,Italy,1990,1997,6,0
+309,Giedo van der Garde,VDG,Netherlands,2013,2013,1,0
+310,Gijs van Lennep,VAN,Netherlands,1971,1975,4,0
+311,Gilles Villeneuve,VIL,Canada,1977,1982,6,0
+312,Gino Bianco,BIA,Brazil,1952,1952,1,0
+313,Gino Munaron,MUN,Italy,1960,1960,1,0
+314,Giorgio Bassi,BAS,Italy,1965,1965,1,0
+315,Giorgio Francia,FRA,Italy,1977,1981,2,0
+316,Giorgio Pantano,PAN,Italy,2004,2004,1,0
+317,Giorgio Scarlatti,SCA,Italy,1956,1961,6,0
+318,Giovanna Amati,AMA,Italy,1992,1992,1,0
+319,Giovanni de Riu,DER,Italy,1954,1954,1,0
+320,Giovanni Lavaggi,LAV,Italy,1995,1996,2,0
+321,Giulio Cabianca,CAB,Italy,1958,1960,3,0
+322,Graham Hill,HIL,United Kingdom,1958,1975,18,2
+323,Graham McRae,MCR,New Zealand,1973,1973,1,0
+324,Graham Whitehead,WHI,United Kingdom,1952,1952,1,0
+325,Gregor Foitek,FOI,Switzerland,1989,1990,2,0
+326,Guanyu Zhou,ZHO,China,2022,2024,3,0
+327,Gunnar Nilsson,NIL,Sweden,1976,1977,2,0
+328,Günther Seiffert,SEI,Germany,1962,1962,1,0
+329,Gus Hutchison,HUT,United States of America,1970,1970,1,0
+330,Guy Edwards,EDW,United Kingdom,1974,1977,3,0
+331,Guy Ligier,LIG,France,1966,1967,2,0
+332,Guy Mairesse,MAI,France,1950,1951,2,0
+333,Guy Tunmer,TUN,South Africa,1975,1975,1,0
+334,Hans Binder,BIN,Austria,1976,1978,3,0
+335,Hans Herrmann,HER,Germany,1953,1969,10,0
+336,Hans Heyer,HEY,Germany,1977,1977,1,0
+337,Hans-Joachim Stuck,STU,Germany,1974,1979,6,0
+338,Hans Klenk,KLE,Germany,1952,1952,1,0
+339,Hans Stuck,STU,Germany,1951,1953,3,0
+340,Hap Sharp,SHA,United States of America,1961,1964,4,0
+341,Harald Ertl,ERT,Austria,1975,1980,5,0
+342,Harry Blanchard,BLA,United States of America,1959,1959,1,0
+343,Harry Merkel,MER,Germany,1952,1952,1,0
+344,Harry Schell,SCH,United States of America,1950,1960,11,0
+345,Héctor Rebaque,REB,Mexico,1977,1981,5,0
+346,Heikki Kovalainen,KOV,Finland,2007,2013,7,0
+347,Heini Walter,WAL,Switzerland,1962,1962,1,0
+348,Heinz-Harald Frentzen,FRE,Germany,1994,2003,10,0
+349,Heinz Schiller,SCH,Switzerland,1962,1962,1,0
+350,Helm Glöckler,GLO,Germany,1953,1953,1,0
+351,Helmut Marko,MAR,Austria,1971,1972,2,0
+352,Helmut Niedermayr,NIE,Germany,1952,1952,1,0
+353,Helmuth Koinigg,KOI,Austria,1974,1974,1,0
+354,Henri Louveau,LOU,France,1950,1951,2,0
+355,Henri Pescarolo,PES,France,1968,1976,8,0
+356,Henry Banks,BAN,United States of America,1950,1952,3,0
+357,Henry Taylor,TAY,United Kingdom,1959,1961,3,0
+358,Herbert MacKay-Fraser,MAC,United States of America,1957,1957,1,0
+359,Hermann Lang,LAN,Germany,1953,1954,2,0
+360,Hermano da Silva Ramos,DAS,Brazil,1955,1956,2,0
+361,Hideki Noda,NOD,Japan,1994,1994,1,0
+362,Hiroshi Fushida,FUS,Japan,1975,1975,1,0
+363,Horace Gould,GOU,United Kingdom,1954,1960,6,0
+364,Howden Ganley,GAN,New Zealand,1971,1974,4,0
+365,Hubert Hahne,HAH,Germany,1966,1970,5,0
+366,Huub Rothengatter,ROT,Netherlands,1984,1986,3,0
+367,Ian Ashley,ASH,United Kingdom,1974,1977,4,0
+368,Ian Burgess,BUR,United Kingdom,1958,1963,6,0
+369,Ian Raby,RAB,United Kingdom,1963,1965,3,0
+370,Ian Scheckter,SCH,South Africa,1974,1977,4,0
+371,Ian Stewart,STE,United Kingdom,1953,1953,1,0
+372,Ignazio Giunti,GIU,Italy,1970,1970,1,0
+373,Ingo Hoffmann,HOF,Brazil,1976,1977,2,0
+374,Innes Ireland,IRE,United Kingdom,1959,1966,8,0
+375,Isack Hadjar,HAD,France,2025,2026,2,0
+376,Ivan Capelli,CAP,Italy,1985,1993,9,0
+377,Ivor Bueb,BUE,United Kingdom,1957,1959,3,0
+378,Jac Nellemann,NEL,Denmark,1976,1976,1,0
+379,Jack Aitken,AIT,United Kingdom,2020,2020,1,0
+380,Jack Brabham,BRA,Australia,1955,1970,16,3
+381,Jack Doohan,DOO,Australia,2024,2025,2,0
+382,Jack Fairman,FAI,United Kingdom,1953,1961,8,0
+383,Jack McGrath,MCG,United States of America,1950,1955,6,0
+384,Jack Turner,TUR,United States of America,1956,1959,4,0
+385,Jackie Holmes,HOL,United States of America,1950,1953,2,0
+386,Jackie Lewis,LEW,United Kingdom,1961,1962,2,0
+387,Jackie Oliver,OLI,United Kingdom,1967,1977,8,0
+388,Jackie Pretorius,PRE,South Africa,1965,1973,4,0
+389,Jackie Stewart,STE,United Kingdom,1965,1973,9,3
+390,Jacky Ickx,ICK,Belgium,1966,1979,14,0
+391,Jacques Laffite,LAF,France,1974,1986,13,0
+392,Jacques Pollet,POL,France,1954,1955,2,0
+393,Jacques Swaters,SWA,Belgium,1951,1954,3,0
+394,Jacques Villeneuve,VIL,Canada,1996,2006,11,1
+395,"Jacques Villeneuve, Sr.",VIL,Canada,1981,1983,2,0
+396,Jaime Alguersuari,ALG,Spain,2009,2011,3,0
+397,James Hunt,HUN,United Kingdom,1973,1979,7,1
+398,Jan Flinterman,FLI,Netherlands,1952,1952,1,0
+399,Jan Lammers,LAM,Netherlands,1979,1992,5,0
+400,Jan Magnussen,MAG,Denmark,1995,1998,3,0
+401,Jarno Trulli,TRU,Italy,1997,2011,15,0
+402,Jay Chamberlain,CHA,United States of America,1962,1962,1,0
+403,Jean Alesi,ALE,France,1989,2001,13,0
+404,Jean Behra,BEH,France,1952,1959,8,0
+405,Jean-Christophe Boullion,BOU,France,1995,1995,1,0
+406,Jean-Claude Rudaz,RUD,Switzerland,1964,1964,1,0
+407,Jean-Denis Délétraz,DEL,Switzerland,1994,1995,2,0
+408,Jean-Éric Vergne,VER,France,2012,2014,3,0
+409,Jean-Louis Schlesser,SCH,France,1983,1988,2,0
+410,Jean Lucas,LUC,France,1955,1955,1,0
+411,Jean Lucienbonnet,LUC,France,1959,1959,1,0
+412,Jean-Marc Gounon,GOU,France,1993,1994,2,0
+413,Jean-Pierre Beltoise,BEL,France,1966,1974,9,0
+414,Jean-Pierre Jabouille,JAB,France,1974,1981,7,0
+415,Jean-Pierre Jarier,JAR,France,1971,1983,12,0
+416,Jenson Button,BUT,United Kingdom,2000,2017,18,1
+417,Jérôme d'Ambrosio,DAM,Belgium,2011,2012,2,0
+418,Jerry Hoyt,HOY,United States of America,1950,1955,4,0
+419,Jerry Unser Jr.,UNS,United States of America,1958,1958,1,0
+420,Jesús Iglesias,IGL,Argentina,1955,1955,1,0
+421,Jim Clark,CLA,United Kingdom,1960,1968,9,2
+422,Jim Crawford,CRA,United Kingdom,1975,1975,1,0
+423,Jim Hall,HAL,United States of America,1960,1963,4,0
+424,Jim Hurtubise,HUR,United States of America,1960,1960,1,0
+425,Jim McWithey,MCW,United States of America,1959,1960,2,0
+426,Jim Rathmann,RAT,United States of America,1950,1960,10,0
+427,Jim Rigsby,RIG,United States of America,1952,1952,1,0
+428,Jimmy Bryan,BRY,United States of America,1952,1960,9,0
+429,Jimmy Davies,DAV,United States of America,1950,1955,5,0
+430,Jimmy Daywalt,DAY,United States of America,1953,1959,6,0
+431,Jimmy Jackson,JAC,United States of America,1950,1954,2,0
+432,Jimmy Reece,REE,United States of America,1952,1958,6,0
+433,Jimmy Stewart,STE,United Kingdom,1953,1953,1,0
+434,JJ Lehto,JAR,Finland,1989,1994,6,0
+435,Jo Bonnier,BON,Sweden,1956,1971,16,0
+436,Jo Gartner,GAR,Austria,1984,1984,1,0
+437,Jo Schlesser,SCH,France,1966,1968,3,0
+438,Jo Siffert,SIF,Switzerland,1962,1971,10,0
+439,Jo Vonlanthen,VON,Switzerland,1975,1975,1,0
+440,Joachim Winkelhock,WIN,Germany,1989,1989,1,0
+441,Jochen Mass,MAS,Germany,1973,1982,9,0
+442,Jochen Rindt,RIN,Austria,1964,1970,7,1
+443,Jody Scheckter,SCH,South Africa,1972,1980,9,1
+444,Joe Fry,FRY,United Kingdom,1950,1950,1,0
+445,Joe James,JAM,United States of America,1951,1952,2,0
+446,Joe Kelly,KEL,Ireland,1950,1951,2,0
+447,John Barber,BAR,United Kingdom,1953,1953,1,0
+448,John Campbell-Jones,CAM,United Kingdom,1962,1963,2,0
+449,John Cannon,CAN,Canada,1971,1971,1,0
+450,John Cordts,COR,Canada,1969,1969,1,0
+451,John Fitch,FIT,United States of America,1953,1955,2,0
+452,John James,JAM,United Kingdom,1951,1951,1,0
+453,John Love,LOV,Zimbabwe,1962,1972,10,0
+454,John Miles,MIL,United Kingdom,1969,1970,2,0
+455,John Nicholson,NIC,New Zealand,1974,1975,2,0
+456,John Rhodes,RHO,United Kingdom,1965,1965,1,0
+457,John Riseley-Prichard,RIS,United Kingdom,1954,1954,1,0
+458,John Surtees,SUR,United Kingdom,1960,1972,13,1
+459,John Taylor,TAY,United Kingdom,1964,1966,2,0
+460,John Watson,WAT,United Kingdom,1973,1985,12,0
+461,Johnnie Parsons,PAR,United States of America,1950,1958,9,0
+462,Johnnie Tolan,TOL,United States of America,1956,1958,3,0
+463,Johnny Boyd,BOY,United States of America,1955,1960,6,0
+464,Johnny Cecotto,CEC,Venezuela,1983,1984,2,0
+465,Johnny Claes,CLA,Belgium,1950,1955,5,0
+466,Johnny Dumfries,DUM,United Kingdom,1986,1986,1,0
+467,Johnny Herbert,HER,United Kingdom,1989,2000,12,0
+468,Johnny Mantz,MAN,United States of America,1953,1953,1,0
+469,Johnny McDowell,MCD,United States of America,1950,1952,3,0
+470,Johnny Servoz-Gavin,SER,France,1967,1970,4,0
+471,Johnny Thomson,THO,United States of America,1953,1960,8,0
+472,Joie Chitwood,CHI,United States of America,1950,1950,1,0
+473,Jolyon Palmer,PAL,United Kingdom,2016,2017,2,0
+474,Jonathan Palmer,PAL,United Kingdom,1983,1989,7,0
+475,Jonathan Williams,WIL,United Kingdom,1967,1967,1,0
+476,Jorge Daponte,DAP,Argentina,1954,1954,1,0
+477,Jos Verstappen,VER,Netherlands,1994,2003,8,0
+478,José Dolhem,DOL,France,1974,1974,1,0
+479,José Froilán González,GON,Argentina,1950,1960,9,0
+480,Josef Peters,PET,Germany,1952,1952,1,0
+481,Juan Jover,JOV,Spain,1951,1951,1,0
+482,Juan Manuel Bordeu,BOR,Argentina,1961,1961,1,0
+483,Juan Manuel Fangio,FAN,Argentina,1950,1958,8,5
+484,Juan Pablo Montoya,MOY,Colombia,2001,2006,6,0
+485,Jud Larson,LAR,United States of America,1958,1959,2,0
+486,Jules Bianchi,BIA,France,2013,2014,2,0
+487,Julian Bailey,BAI,United Kingdom,1988,1991,2,0
+488,Justin Wilson,WIL,United Kingdom,2003,2003,1,0
+489,Kamui Kobayashi,KOB,Japan,2009,2014,5,0
+490,Karl-Günther Bechem,BEC,Germany,1952,1953,2,0
+491,Karl Kling,KLI,Germany,1954,1955,2,0
+492,Karl Wendlinger,WEN,Austria,1991,1995,5,0
+493,Karun Chandhok,CHD,India,2010,2011,2,0
+494,Kazuki Nakajima,NAK,Japan,2007,2009,3,0
+495,Kazuyoshi Hoshino,HOS,Japan,1976,1977,2,0
+496,Keith Andrews,AND,United States of America,1955,1956,2,0
+497,Keith Greene,GRE,United Kingdom,1959,1962,4,0
+498,Keke Rosberg,ROS,Finland,1978,1986,9,1
+499,Ken Downing,DOW,United Kingdom,1952,1952,1,0
+500,Ken Kavanagh,KAV,Australia,1958,1958,1,0
+501,Ken Richardson,RIC,United Kingdom,1951,1951,1,0
+502,Ken Wharton,WHA,United Kingdom,1952,1955,4,0
+503,Kenneth McAlpine,MCA,United Kingdom,1952,1955,3,0
+504,Kenny Acheson,ACH,United Kingdom,1983,1985,2,0
+505,Kevin Cogan,COG,United States of America,1980,1981,2,0
+506,Kevin Magnussen,MAG,Denmark,2014,2024,10,0
+507,Kimi Antonelli,ANT,Italy,2025,2026,2,1
+508,Kimi Räikkönen,RAI,Finland,2001,2021,19,1
+509,Kunimitsu Takahashi,TAK,Japan,1977,1977,1,0
+510,Kurt Adolff,ADO,Germany,1953,1953,1,0
+511,"Kurt Ahrens, Jr.",AHR,Germany,1966,1969,4,0
+512,Kurt Kuhnke,KUH,Germany,1963,1963,1,0
+513,Lamberto Leoni,LEO,Italy,1977,1978,2,0
+514,Lance Macklin,MAC,United Kingdom,1952,1955,4,0
+515,Lance Reventlow,REV,United States of America,1960,1960,1,0
+516,Lance Stroll,STR,Canada,2017,2026,10,0
+517,Lando Norris,NOR,United Kingdom,2019,2026,8,1
+518,Larry Crockett,CRO,United States of America,1954,1954,1,0
+519,Larry Perkins,PER,Australia,1974,1977,3,0
+520,Lee Wallard,WAL,United States of America,1950,1951,2,0
+521,Lella Lombardi,LOM,Italy,1974,1976,3,0
+522,Len Duncan,DUN,United States of America,1954,1954,1,0
+523,Len Sutton,SUT,United States of America,1958,1960,3,0
+524,Leo Kinnunen,KIN,Finland,1974,1974,1,0
+525,Les Leston,LES,United Kingdom,1956,1957,2,0
+526,Leslie Johnson,JOH,United Kingdom,1950,1950,1,0
+527,Leslie Marr,MAR,United Kingdom,1954,1955,2,0
+528,Leslie Thorne,THO,United Kingdom,1954,1954,1,0
+529,Lewis Hamilton,HAM,United Kingdom,2007,2026,20,7
+530,Liam Lawson,LAW,New Zealand,2023,2026,4,0
+531,Lloyd Ruby,RUB,United States of America,1960,1961,2,0
+532,Logan Sargeant,SAR,United States of America,2023,2024,2,0
+533,Lorenzo Bandini,BAN,Italy,1961,1967,7,0
+534,Loris Kessel,KES,Switzerland,1976,1977,2,0
+535,Louis Chiron,CHI,Monaco,1950,1958,6,0
+536,Louis Rosier,ROS,France,1950,1956,7,0
+537,Luca Badoer,BAD,Italy,1993,2009,5,0
+538,Lucas di Grassi,DIG,Brazil,2010,2010,1,0
+539,Luciano Burti,BUR,Brazil,2000,2001,2,0
+540,Lucien Bianchi,BIA,Belgium,1959,1968,7,0
+541,Ludovico Scarfiotti,SCA,Italy,1963,1968,6,0
+542,Ludwig Fischer,FIS,Germany,1952,1952,1,0
+543,Luigi Fagioli,FAG,Italy,1950,1951,2,0
+544,Luigi Musso,MUS,Italy,1953,1958,6,0
+545,Luigi Piotti,PIO,Italy,1955,1958,4,0
+546,Luigi Taramazzo,TAR,Italy,1958,1958,1,0
+547,Luigi Villoresi,VIL,Italy,1950,1956,7,0
+548,Luis Pérez-Sala,PER,Spain,1988,1989,2,0
+549,Luiz Bueno,BUE,Brazil,1973,1973,1,0
+550,Luki Botha,BOT,South Africa,1967,1967,1,0
+551,Mack Hellings,HEL,United States of America,1950,1951,2,0
+552,Manfred Winkelhock,WIN,Germany,1980,1985,5,0
+553,Manny Ayulo,AYU,United States of America,1951,1954,4,0
+554,Marc Gené,GEN,Spain,1999,2004,4,0
+555,Marc Surer,SUR,Switzerland,1979,1986,8,0
+556,Marcel Balsa,BAL,France,1952,1952,1,0
+557,Marco Apicella,API,Italy,1993,1993,1,0
+558,Marcus Ericsson,ERI,Sweden,2014,2018,5,0
+559,Maria Teresa de Filippis,DEF,Italy,1958,1959,2,0
+560,Mario Andretti,AND,United States of America,1968,1982,14,1
+561,Mário de Araújo Cabral,DEA,Portugal,1959,1964,4,0
+562,Mark Blundell,BLU,United Kingdom,1991,1995,4,0
+563,Mark Donohue,DON,United States of America,1971,1975,3,0
+564,Mark Webber,WEB,Australia,2002,2013,12,0
+565,Markus Winkelhock,WIN,Germany,2007,2007,1,0
+566,Marshall Teague,TEA,United States of America,1953,1957,3,0
+567,Martin Brundle,BRU,United Kingdom,1984,1996,12,0
+568,Martin Donnelly,DON,United Kingdom,1989,1990,2,0
+569,Masahiro Hasemi,HAS,Japan,1976,1976,1,0
+570,Masami Kuwashima,KUW,Japan,1976,1976,1,0
+571,Massimo Natili,NAT,Italy,1961,1961,1,0
+572,Masten Gregory,GRE,United States of America,1957,1965,8,0
+573,Mauri Rose,ROS,United States of America,1950,1951,2,0
+574,Maurice Trintignant,TRI,France,1950,1964,15,0
+575,Maurício Gugelmin,GUG,Brazil,1988,1992,5,0
+576,Mauro Baldi,BAL,Italy,1982,1985,4,0
+577,Max Chilton,CHI,United Kingdom,2013,2014,2,0
+578,Max de Terra,DET,Switzerland,1952,1953,2,0
+579,Max Jean,JEA,France,1971,1971,1,0
+580,Max Papis,PAP,Italy,1995,1995,1,0
+581,Max Verstappen,VER,Netherlands,2015,2026,12,4
+582,Michael Andretti,AND,United States of America,1993,1993,1,0
+583,Michael Bartels,BAR,Germany,1991,1991,1,0
+584,Michael Bleekemolen,BLE,Netherlands,1977,1978,2,0
+585,Michael May,MAY,Switzerland,1961,1961,1,0
+586,Michael Schumacher,MSC,Germany,1991,2012,19,7
+587,Michel Leclère,LEC,France,1975,1976,2,0
+588,Michele Alboreto,ALB,Italy,1981,1994,14,0
+589,Mick Schumacher,MSC,Germany,2021,2022,2,0
+590,Miguel Ángel Guerra,GUE,Argentina,1981,1981,1,0
+591,Mika Häkkinen,HAK,Finland,1991,2001,11,2
+592,Mika Salo,SAL,Finland,1994,2002,8,0
+593,Mike Beuttler,BEU,United Kingdom,1971,1973,3,0
+594,Mike Fisher,FIS,United States of America,1967,1967,1,0
+595,Mike Hailwood,HAI,United Kingdom,1963,1974,7,0
+596,Mike Harris,HAR,South Africa,1962,1962,1,0
+597,Mike Hawthorn,HAW,United Kingdom,1952,1958,7,1
+598,Mike MacDowel,MAC,United Kingdom,1957,1957,1,0
+599,Mike Magill,MAG,United States of America,1957,1959,3,0
+600,Mike Nazaruk,NAZ,United States of America,1951,1954,3,0
+601,Mike Parkes,PAR,United Kingdom,1959,1967,3,0
+602,Mike Sparken,SPA,France,1955,1955,1,0
+603,Mike Spence,SPE,United Kingdom,1963,1968,6,0
+604,Mike Taylor,TAY,United Kingdom,1959,1960,2,0
+605,Mike Thackwell,THA,New Zealand,1980,1984,2,0
+606,Mike Wilds,WIL,United Kingdom,1974,1976,3,0
+607,Mikko Kozarowitzky,KOZ,Finland,1977,1977,1,0
+608,Moisés Solana,SOL,Mexico,1963,1968,6,0
+609,Myron Fohr,FOH,United States of America,1950,1950,1,0
+610,Nanni Galli,GAL,Italy,1970,1973,4,0
+611,Naoki Hattori,HAT,Japan,1991,1991,1,0
+612,Narain Karthikeyan,KAR,India,2005,2012,3,0
+613,Nasif Estéfano,EST,Argentina,1960,1962,2,0
+614,Nello Pagani,PAG,Italy,1950,1950,1,0
+615,Nelson Piquet,PIQ,Brazil,1978,1991,14,3
+616,Nelson Piquet Jr.,PIQ,Brazil,2008,2009,2,0
+617,Neville Lederle,LED,South Africa,1962,1965,2,0
+618,Nicholas Latifi,LAT,Canada,2020,2022,3,0
+619,Nick Heidfeld,HEI,Germany,2000,2011,12,0
+620,Nico Hülkenberg,HUL,Germany,2010,2026,15,0
+621,Nico Rosberg,ROS,Germany,2006,2016,11,1
+622,Nicola Larini,LAR,Italy,1987,1997,8,0
+623,Nicolas Kiesa,KIE,Denmark,2003,2003,1,0
+624,Nigel Mansell,MAN,United Kingdom,1980,1995,15,1
+625,Niki Lauda,LAU,Austria,1971,1985,13,3
+626,Nikita Mazepin,MAZ,Russia,2021,2021,1,0
+627,Nino Farina,FAR,Italy,1950,1955,6,1
+628,Nino Vaccarella,VAC,Italy,1961,1965,3,0
+629,Norberto Fontana,FON,Argentina,1997,1997,1,0
+630,Noritake Takahara,TAK,Japan,1976,1977,2,0
+631,Nyck de Vries,DEV,Netherlands,2022,2023,2,0
+632,Oliver Bearman,BEA,United Kingdom,2024,2026,3,0
+633,Olivier Beretta,BER,Monaco,1994,1994,1,0
+634,Olivier Gendebien,GEN,Belgium,1956,1961,5,0
+635,Olivier Grouillard,GRO,France,1989,1992,4,0
+636,Olivier Panis,PAN,France,1994,2004,10,0
+637,Onofre Marimón,MAR,Argentina,1951,1954,3,0
+638,Oscar Alfredo Gálvez,GAL,Argentina,1953,1953,1,0
+639,Óscar González,GON,Uruguay,1956,1956,1,0
+640,Oscar Larrauri,LAR,Argentina,1988,1989,2,0
+641,Oscar Piastri,PIA,Australia,2023,2026,4,0
+642,Oswald Karch,KAR,Germany,1953,1953,1,0
+643,Otto Stuppacher,STU,Austria,1976,1976,1,0
+644,Ottorino Volonterio,VOL,Switzerland,1954,1957,3,0
+645,Pablo Birger,BIR,Argentina,1953,1955,2,0
+646,Paco Godia,GOD,Spain,1951,1958,5,0
+647,Paddy Driver,DRI,South Africa,1963,1974,2,0
+648,Paolo Barilla,BAR,Italy,1989,1990,2,0
+649,Pascal Fabre,FAB,France,1987,1987,1,0
+650,Pascal Wehrlein,WEH,Germany,2016,2017,2,0
+651,Pastor Maldonado,MAL,Venezuela,2011,2015,5,0
+652,Pat Flaherty,FLA,United States of America,1950,1959,6,0
+653,Pat O'Connor,O'C,United States of America,1954,1958,5,0
+654,Patrick Depailler,DEP,France,1972,1980,8,0
+655,Patrick Friesacher,FRI,Austria,2005,2005,1,0
+656,Patrick Gaillard,GAI,France,1979,1979,1,0
+657,Patrick Nève,NEV,Belgium,1976,1978,3,0
+658,Patrick Tambay,TAM,France,1977,1986,9,0
+659,Paul Belmondo,BEL,France,1992,1994,2,0
+660,Paul di Resta,DIR,United Kingdom,2011,2017,4,0
+661,Paul Emery,EME,United Kingdom,1956,1958,2,0
+662,Paul England,ENG,Australia,1957,1957,1,0
+663,Paul Frère,FRE,Belgium,1952,1956,5,0
+664,Paul Goldsmith,GOL,United States of America,1958,1960,3,0
+665,Paul Hawkins,HAW,Australia,1965,1965,1,0
+666,Paul Pietsch,PIE,Germany,1950,1952,3,0
+667,Paul Russo,RUS,United States of America,1950,1959,8,0
+668,Pedro Chaves,CHA,Portugal,1991,1991,1,0
+669,Pedro de la Rosa,DLR,Spain,1999,2012,9,0
+670,Pedro Diniz,DIN,Brazil,1995,2000,6,0
+671,Pedro Lamy,LAM,Portugal,1993,1996,4,0
+672,Pedro Rodríguez,ROD,Mexico,1963,1971,9,0
+673,Perry McCarthy,MCC,United Kingdom,1992,1992,1,0
+674,Pete Lovely,LOV,United States of America,1959,1971,5,0
+675,Peter Arundell,ARU,United Kingdom,1963,1966,3,0
+676,Peter Ashdown,ASH,United Kingdom,1959,1959,1,0
+677,Peter Broeker,BRO,Canada,1963,1963,1,0
+678,Peter Collins,COL,United Kingdom,1952,1958,7,0
+679,Peter de Klerk,DEK,South Africa,1963,1970,4,0
+680,Peter Gethin,GET,United Kingdom,1970,1974,5,0
+681,Peter Hirt,HIR,Switzerland,1951,1953,3,0
+682,Peter Revson,REV,United States of America,1964,1974,5,0
+683,Peter Ryan,RYA,Canada,1961,1961,1,0
+684,Peter Walker,WAL,United Kingdom,1950,1955,3,0
+685,Peter Westbury,WES,United Kingdom,1969,1970,2,0
+686,Peter Whitehead,WHI,United Kingdom,1950,1954,5,0
+687,Phil Cade,CAD,United States of America,1959,1959,1,0
+688,Phil Hill,HIL,United States of America,1958,1966,8,1
+689,Philip Fotheringham-Parker,FOT,United Kingdom,1951,1951,1,0
+690,Philippe Adams,ADA,Belgium,1994,1994,1,0
+691,Philippe Alliot,ALL,France,1984,1994,9,0
+692,Philippe Étancelin,ETA,France,1950,1952,3,0
+693,Philippe Streiff,STR,France,1984,1988,5,0
+694,Piercarlo Ghinzani,GHI,Italy,1981,1989,8,0
+695,Pierluigi Martini,MAR,Italy,1984,1995,10,0
+696,Piero Carini,CAR,Italy,1952,1953,2,0
+697,Piero Drogo,DRO,Italy,1960,1960,1,0
+698,Piero Dusio,DUS,Italy,1952,1952,1,0
+699,Piero Scotti,SCO,Italy,1956,1956,1,0
+700,Piero Taruffi,TAR,Italy,1950,1956,6,0
+701,Pierre Gasly,GAS,France,2017,2026,10,0
+702,Pierre-Henri Raphanel,RAP,France,1988,1989,2,0
+703,Pierre Levegh,LEV,France,1950,1951,2,0
+704,Piers Courage,COU,United Kingdom,1966,1970,5,0
+705,Pietro Fittipaldi,FIT,Brazil,2020,2020,1,0
+706,Rafael Câmara,CAM,Brazil,2026,2026,1,0
+707,Ralf Schumacher,RSC,Germany,1997,2007,11,0
+708,Ralph Firman,FIR,Ireland,2003,2003,1,0
+709,Raul Boesel,BOE,Brazil,1982,1983,2,0
+710,Ray Crawford,CRA,United States of America,1955,1959,3,0
+711,Raymond Sommer,SOM,France,1950,1950,1,0
+712,Red Amick,AMI,United States of America,1959,1960,2,0
+713,Reg Parnell,PAR,United Kingdom,1950,1954,4,0
+714,Reine Wisell,WIS,Sweden,1970,1974,5,0
+715,Renato Pirocchi,PIR,Italy,1961,1961,1,0
+716,René Arnoux,ARN,France,1978,1989,12,0
+717,Renzo Zorzi,ZOR,Italy,1975,1977,3,0
+718,Ricardo Londoño,LON,Colombia,1981,1981,1,0
+719,Ricardo Rodríguez,ROD,Mexico,1961,1962,2,0
+720,Ricardo Rosset,ROS,Brazil,1996,1998,3,0
+721,Ricardo Zonta,ZON,Brazil,1999,2005,5,0
+722,Ricardo Zunino,ZUN,Argentina,1979,1981,3,0
+723,Riccardo Paletti,PAL,Italy,1982,1982,1,0
+724,Riccardo Patrese,PAT,Italy,1977,1993,17,0
+725,Richard Attwood,ATT,United Kingdom,1964,1969,5,0
+726,Richard Robarts,ROB,United Kingdom,1974,1974,1,0
+727,Richie Ginther,GIN,United States of America,1960,1967,8,0
+728,Rikky von Opel,VON,Liechtenstein,1973,1974,2,0
+729,Rio Haryanto,HAR,Indonesia,2016,2016,1,0
+730,Rob Schroeder,SCH,United States of America,1962,1962,1,0
+731,Robert Doornbos,DOO,Netherlands,2005,2006,2,0
+732,Robert Kubica,KUB,Poland,2006,2021,7,0
+733,Robert La Caze,LAC,Morocco,1958,1958,1,0
+734,Robert Manzon,MAN,France,1950,1956,7,0
+735,Robert O'Brien,O'B,United States of America,1952,1952,1,0
+736,Roberto Bonomi,BON,Argentina,1960,1960,1,0
+737,Roberto Bussinello,BUS,Italy,1961,1965,2,0
+738,Roberto Guerrero,GUE,Colombia,1982,1983,2,0
+739,Roberto Lippi,LIP,Italy,1961,1963,3,0
+740,Roberto Merhi,MER,Spain,2015,2015,1,0
+741,Roberto Mieres,MIE,Argentina,1953,1955,3,0
+742,Roberto Moreno,MOR,Brazil,1982,1995,7,0
+743,Robin Montgomerie-Charrington,MON,United Kingdom,1952,1952,1,0
+744,Robin Widdows,WID,United Kingdom,1968,1968,1,0
+745,Rodger Ward,WAR,United States of America,1951,1963,11,0
+746,Rodney Nuckey,NUC,United Kingdom,1953,1954,2,0
+747,Roelof Wunderink,WUN,Netherlands,1975,1975,1,0
+748,Roger Laurent,LAU,Belgium,1952,1952,1,0
+749,Roger Loyer,LOY,France,1954,1954,1,0
+750,Roger Penske,PEN,United States of America,1961,1962,2,0
+751,Roger Williamson,WIL,United Kingdom,1973,1973,1,0
+752,Roland Ratzenberger,RAT,Austria,1994,1994,1,0
+753,Rolf Stommelen,STO,Germany,1969,1978,9,0
+754,Romain Grosjean,GRO,France,2009,2020,10,0
+755,Ron Flockhart,FLO,United Kingdom,1954,1960,6,0
+756,Ronnie Bucknum,BUC,United States of America,1964,1966,3,0
+757,Ronnie Peterson,PET,Sweden,1970,1978,9,0
+758,Roy Salvadori,SAL,United Kingdom,1952,1962,11,0
+759,Rubens Barrichello,BAR,Brazil,1993,2011,19,0
+760,Rudi Fischer,FIS,Switzerland,1951,1952,2,0
+761,Rudolf Krause,KRA,Germany,1952,1953,2,0
+762,Rudolf Schoeller,SCH,Switzerland,1952,1952,1,0
+763,Rupert Keegan,KEE,United Kingdom,1977,1982,4,0
+764,Ryō Hirakawa,HIR,Japan,2026,2026,1,0
+765,Sakon Yamamoto,YAM,Japan,2006,2010,3,0
+766,Sam Hanks,HAN,United States of America,1950,1957,8,0
+767,Sam Posey,POS,United States of America,1971,1972,2,0
+768,Sam Tingle,TIN,Zimbabwe,1963,1969,5,0
+769,Satoru Nakajima,NAK,Japan,1987,1991,5,0
+770,Scott Speed,SPE,United States of America,2006,2007,2,0
+771,Sebastian Vettel,VET,Germany,2007,2022,16,4
+772,Sébastien Bourdais,BOU,France,2008,2009,2,0
+773,Sébastien Buemi,BUE,Switzerland,2009,2011,3,0
+774,Sergey Sirotkin,SIR,Russia,2018,2018,1,0
+775,Sergio Mantovani,MAN,Italy,1953,1955,3,0
+776,Sergio Pérez,PER,Mexico,2011,2026,15,0
+777,Shinji Nakano,NAK,Japan,1997,1998,2,0
+778,Shorty Templeman,TEM,United States of America,1955,1960,3,0
+779,Siegfried Stohr,STO,Italy,1981,1981,1,0
+780,Silvio Moser,MOS,Switzerland,1966,1971,6,0
+781,Skip Barber,BAR,United States of America,1971,1972,2,0
+782,Slim Borgudd,BOR,Sweden,1981,1982,2,0
+783,Spider Webb,WEB,United States of America,1950,1954,4,0
+784,Stefan Bellof,BEL,Germany,1984,1985,2,0
+785,Stefan Johansson,JOH,Sweden,1980,1991,10,0
+786,Stefano Modena,MOD,Italy,1987,1992,6,0
+787,Stéphane Sarrazin,SAR,France,1999,1999,1,0
+788,Stephen South,SOU,United Kingdom,1980,1980,1,0
+789,Stirling Moss,MOS,United Kingdom,1951,1961,11,0
+790,Stoffel Vandoorne,VAN,Belgium,2016,2018,3,0
+791,Stuart Lewis-Evans,LEW,United Kingdom,1957,1958,2,0
+792,Taki Inoue,INO,Japan,1994,1995,2,0
+793,Takuma Sato,SAT,Japan,2002,2008,7,0
+794,Tarso Marques,MAR,Brazil,1996,2001,3,0
+795,Ted Whiteaway,WHI,United Kingdom,1955,1955,1,0
+796,Teddy Pilette,PIL,Belgium,1974,1977,2,0
+797,Teo Fabi,FAB,Italy,1982,1987,5,0
+798,Theo Fitzau,FIT,Germany,1953,1953,1,0
+799,Theo Helfrich,HEL,Germany,1952,1954,3,0
+800,Thierry Boutsen,BOU,Belgium,1983,1993,11,0
+801,Tiago Monteiro,MON,Portugal,2005,2006,2,0
+802,Tiff Needell,NEE,United Kingdom,1980,1980,1,0
+803,Tim Parnell,PAR,United Kingdom,1959,1963,3,0
+804,Tim Schenken,SCH,Australia,1970,1974,5,0
+805,Timmy Mayer,MAY,United States of America,1962,1962,1,0
+806,Timo Glock,GLO,Germany,2004,2012,6,0
+807,Tom Belsø,BEL,Denmark,1973,1974,2,0
+808,Tom Bridger,BRI,United Kingdom,1958,1958,1,0
+809,Tom Jones,JON,United States of America,1967,1967,1,0
+810,Tom Pryce,PRY,United Kingdom,1974,1977,4,0
+811,Tomáš Enge,ENG,Czechia,2001,2001,1,0
+812,Tommy Byrne,BYR,Ireland,1982,1982,1,0
+813,Toni Branca,BRA,Switzerland,1950,1951,2,0
+814,Toni Ulmen,ULM,Germany,1952,1952,1,0
+815,Tony Bettenhausen,BET,United States of America,1950,1960,11,0
+816,Tony Brise,BRI,United Kingdom,1975,1975,1,0
+817,Tony Brooks,BRO,United Kingdom,1956,1961,6,0
+818,Tony Crook,CRO,United Kingdom,1952,1953,2,0
+819,Tony Gaze,GAZ,Australia,1952,1952,1,0
+820,Tony Maggs,MAG,South Africa,1961,1965,5,0
+821,Tony Marsh,MAR,United Kingdom,1957,1961,3,0
+822,Tony Rolt,ROL,United Kingdom,1950,1955,3,0
+823,Tony Settember,SET,United States of America,1962,1963,2,0
+824,Tony Shelly,SHE,New Zealand,1962,1962,1,0
+825,Tony Trimmer,TRI,United Kingdom,1975,1978,4,0
+826,Toranosuke Takagi,TAK,Japan,1998,1999,2,0
+827,Torsten Palm,PAL,Sweden,1975,1975,1,0
+828,Toshio Suzuki,SUZ,Japan,1993,1993,1,0
+829,Trevor Blokdyk,BLO,South Africa,1963,1965,2,0
+830,Trevor Taylor,TAY,United Kingdom,1959,1966,6,0
+831,Troy Ruttman,RUT,United States of America,1950,1960,8,0
+832,Ukyo Katayama,KAT,Japan,1992,1997,6,0
+833,Umberto Maglioli,MAG,Italy,1953,1957,5,0
+834,Valtteri Bottas,BOT,Finland,2013,2026,13,0
+835,Vern Schuppan,SCH,Australia,1972,1977,4,0
+836,Vic Elford,ELF,United Kingdom,1968,1971,3,0
+837,Vic Wilson,WIL,United Kingdom,1960,1966,2,0
+838,Vincenzo Sospiri,SOS,Italy,1997,1997,1,0
+839,Vitaly Petrov,PET,Russia,2010,2012,3,0
+840,Vitantonio Liuzzi,LIU,Italy,2005,2011,6,0
+841,Vittorio Brambilla,BRA,Italy,1974,1980,7,0
+842,Volker Weidler,WEI,Germany,1989,1989,1,0
+843,Walt Ader,ADE,United States of America,1950,1950,1,0
+844,Walt Brown,BRO,United States of America,1950,1951,2,0
+845,Walt Faulkner,FAU,United States of America,1950,1955,5,0
+846,Walt Hansgen,HAN,United States of America,1961,1964,2,0
+847,Warwick Brown,BRO,Australia,1976,1976,1,0
+848,Wayne Weiler,WEI,United States of America,1960,1960,1,0
+849,Will Stevens,STE,United Kingdom,2014,2015,2,0
+850,Willi Heeks,HEE,Germany,1952,1953,2,0
+851,Willi Krakau,KRA,Germany,1952,1952,1,0
+852,William Ferguson,FER,South Africa,1972,1972,1,0
+853,Willy Mairesse,MAI,Belgium,1960,1965,5,0
+854,Wilson Fittipaldi,FIT,Brazil,1972,1975,3,0
+855,Wolfgang Seidel,SEI,Germany,1953,1962,5,0
+856,Wolfgang von Trips,VON,Germany,1956,1961,6,0
+857,Xavier Perrot,PER,Switzerland,1969,1969,1,0
+858,Yannick Dalmas,DAL,France,1987,1994,5,0
+859,Yuji Ide,IDE,Japan,2006,2006,1,0
+860,Yuki Tsunoda,TSU,Japan,2021,2026,6,0
+861,Yves Giraud-Cabantous,CAB,France,1950,1953,4,0
+862,Zsolt Baumgartner,BAU,Hungary,2003,2004,2,0

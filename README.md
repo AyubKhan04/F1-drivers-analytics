@@ -1,60 +1,82 @@
 # F1 Drivers Analytics
 
-Two interactive Streamlit dashboards for exploring Formula 1 data stored in MongoDB: one for driver careers, one for race stints and tyres. The project was built as "F1 Apex Vision Analytics" for a data analytics course.
+Formula 1 from 1950 to the end of the 2026 season, explored in two ways: an interactive Streamlit app and a Power BI report. Both read the same data, which a Python and SQL pipeline cleans and joins from public sources.
 
 ## Authors
 
 - Ayub Khan ([@AyubKhan04](https://github.com/AyubKhan04))
 - Aryan Prakash ([@Aryanprakash05](https://github.com/Aryanprakash05))
 
-Originally published at [Aryanprakash05/DAproj](https://github.com/Aryanprakash05/DAproj).
+The project began as "F1 Apex Vision Analytics", two Streamlit dashboards on MongoDB for a data analytics course, first published at [Aryanprakash05/DAproj](https://github.com/Aryanprakash05/DAproj). In December 2026 the dashboards moved to freshly sourced data, and the Power BI report was built as a new version.
 
-## Dashboards
+## Streamlit app
 
-### Driver careers (`proj.py`)
-
-- Filter by nationality, season range, minimum points per entry and championship winners
-- Key metrics: number of drivers, average championships, years active and points per entry
-- Charts: championships by nationality, points distribution, championships against years active, championships over time, drivers by nationality
-- Top drivers table and single-driver lookup
-
-### Race stints and tyres (`proj2.py`)
-
-- Filter by event, team and driver
-- Charts: grid against race position, stint length, tyre compound against position, track and air temperature, fuel slope across stints, track temperature against stint length, designed laps by position
-- Dataset summary and a feature correlation heatmap
-
-## Setup
-
-You need Python 3 and a MongoDB server on `localhost:27017`.
+- **Driver careers** (`proj.py`): titles, points per entry, years active and nationality for every driver, with filters and a single-driver lookup
+- **Race stints and tyres** (`proj2.py`): grid against finish, stint length, tyre compounds, lap pace, temperature and tyre degradation for every race since 2019
 
 ```bash
 python -m venv venv
 source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
+streamlit run streamlit_app.py
 ```
 
-The datasets are not included in this repository. Load your own into the `mydatabase` database:
+The app reads the CSV files in `data/`, so it needs no database. To use your own MongoDB instead, set `MONGODB_URI`. The app then reads `mycollection` (drivers) and `mycollection2` (stints) from the `mydatabase` database, with the columns that `f1_data.py` returns.
 
-| Collection | Used by | Fields the dashboard needs |
-| --- | --- | --- |
-| `mycollection` | `proj.py` | `Driver`, `Nationality`, `Seasons` (array of years as numbers), `Championships`, `Years_Active`, `Points_Per_Entry` |
-| `mycollection2` | `proj2.py` | `EventName`, `Driver`, `Team`, `Compound`, `GridPosition`, `Position`, `StintLen`, `TyreAge`, `lapNumberAtBeginingOfStint`, `designedLaps`, `fuel_slope`, `deg_slope`, `meanTrackTemp`, `meanAirTemp`, `meanHumid`, `Rainfall` |
+## Power BI report
 
-For example, with JSON array files:
+| Page | What it shows |
+|---|---|
+| Season | Champion, title race by round, constructors' points, pole and winner of every race |
+| Drivers | Win, podium, pole and retirement rates (one slicer switches between them), titles by nationality, career records |
+| Poles and grid | Pole conversion by decade and year, win rate by starting place, average grid against finish |
+| Tyres and stints | Tyre degradation, stint length and compound use since 2019, by driver, Grand Prix and year |
+| Race detail | Drill-through page: classification and tyre strategy for one race |
 
-```bash
-mongoimport --db mydatabase --collection mycollection --file drivers.json --jsonArray
-mongoimport --db mydatabase --collection mycollection2 --file stints.json --jsonArray
+![Season page](preview/season.png)
+
+The images in `preview/` are drawn by a script from the project files. They are not Power BI screenshots, and Power BI's own rendering will differ in detail.
+
+### Open the report
+
+You need [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop), which runs only on Windows.
+
+1. Download the repository and open `powerbi/F1 Analytics.pbip`.
+2. Choose **Refresh now** when Power BI says the tables have no data. The data is stored inside the project, so there is no path, login or database to set up.
+3. To get a single file to share, use **File > Save as** and pick `.pbix`.
+
+## How it works
+
+```
+pipeline/extract.py        downloads the raw CSV and JSON files
+pipeline/transform.py      runs sql/ in DuckDB and writes the star schema to data/
+pipeline/build_powerbi.py  writes the Power BI project from data/
 ```
 
-## Run
+To rebuild the data and the Power BI project:
 
-```bash
-streamlit run proj.py
-streamlit run proj2.py
+```
+pip install -r requirements.txt
+python pipeline/extract.py
+python pipeline/transform.py
+python pipeline/build_powerbi.py
 ```
 
-## Built with
+The last step replaces the report and model folders in `powerbi/`, including any changes made in Power BI Desktop.
 
-Python, Streamlit, MongoDB (PyMongo), pandas, Matplotlib and Seaborn.
+The model has 12 tables, 16 relationships and 45 DAX measures. Starts, wins, podiums, poles and titles for all 862 drivers match the career totals published by F1DB.
+
+## How to read the numbers
+
+- Wins, podiums and poles count Grands Prix only. Championship points include sprints.
+- Points systems changed often, so points per start is not comparable between eras.
+- **Tyre degradation** is an estimate. For each race, a regression separates the effect of tyre age from the steady change in lap time as fuel burns off and the track gains grip. Pit laps, laps under yellow flags or safety cars, and outliers are left out. Teams' own figures use data that is not public.
+- Late laps of a stint come only from the drivers who stayed out, so the tyre-age lines often flatten or fall at the end.
+- Tyre data starts in 2019, the first season with the Soft, Medium and Hard names used today.
+
+## Data sources
+
+- [F1DB](https://github.com/f1db/f1db) v2026.23.0, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Used for races, results, standings, drivers and teams. The tables here are cleaned, joined and reshaped from it.
+- [TracingInsights](https://github.com/TracingInsights) season archives, built with [FastF1](https://github.com/theOehrly/Fast-F1). Used for laps, tyres and weather. The archives are under the MIT or Apache 2.0 licence, depending on the season.
+
+This is an unofficial project and is not associated with Formula 1. The base theme file in `pipeline/theme/` is Microsoft's.

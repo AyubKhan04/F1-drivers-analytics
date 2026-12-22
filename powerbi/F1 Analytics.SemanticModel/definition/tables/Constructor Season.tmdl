@@ -1,0 +1,67 @@
+table 'Constructor Season'
+	lineageTag: b8483998-a811-5b8d-a5e8-5cb39754239e
+
+	/// Constructors' championship points
+	measure 'Constructor Points' = SUM('Constructor Season'[Points])
+		formatString: #,0.##
+		lineageTag: 72257245-08ab-5557-ad8f-44bcf276961d
+
+	column Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a47941a-9c76-54d9-bcbe-c0f1247e8aa8
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column ConstructorID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 054de738-025b-51a7-9831-38a294ed89fd
+		summarizeBy: none
+		sourceColumn: ConstructorID
+
+		annotation SummarizationSetBy = User
+
+	column Position
+		dataType: int64
+		formatString: 0
+		lineageTag: 11925b8d-dd94-5a6d-b400-baaab44573c5
+		summarizeBy: none
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = User
+
+	column Points
+		dataType: double
+		lineageTag: bfed1a3b-0a16-51fe-b401-39ac77a70f31
+		summarizeBy: none
+		sourceColumn: Points
+
+		annotation SummarizationSetBy = User
+
+	column IsChampion
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: efd0af56-5c38-5c66-a045-fb3176d034d4
+		summarizeBy: none
+		sourceColumn: IsChampion
+
+		annotation SummarizationSetBy = User
+
+	partition 'Constructor Season' = m
+		mode: import
+		source =
+				let
+				    Packed = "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",
+				    Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+				    Csv = Csv.Document(Unpacked, [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Year", Int64.Type}, {"ConstructorID", Int64.Type}, {"Position", Int64.Type}, {"Points", type number}, {"IsChampion", Int64.Type}}, "en-US")
+				in
+				    Typed

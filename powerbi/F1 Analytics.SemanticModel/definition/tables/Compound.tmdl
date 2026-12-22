@@ -1,0 +1,42 @@
+table Compound
+	lineageTag: eae3996e-f245-55f1-a752-83779a7ee1ea
+
+	column Compound
+		dataType: string
+		lineageTag: 7deaf612-78c5-514b-9bcb-5da0bfbdb7bf
+		summarizeBy: none
+		sourceColumn: Compound
+		sortByColumn: 'Compound Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Compound Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 75d392dc-ec59-5c1d-b058-db25746ad6da
+		summarizeBy: none
+		sourceColumn: Compound Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Tyre Type'
+		dataType: string
+		lineageTag: 4c2e2f53-cb4e-5254-bf30-6266221dc452
+		summarizeBy: none
+		sourceColumn: Tyre Type
+
+		annotation SummarizationSetBy = User
+
+	partition Compound = m
+		mode: import
+		source =
+				let
+				    Packed = "c87PLcgvzUvRcYYyFPyLUlKLdEIqi1IVQioLUrmC89NKdAx1XIoquXxTUzJLc3WMwByPxKIUHWMw0zOvJLUoFyiZWJKqY6ITlJiZxxWeWqJjCmECAA==",
+				    Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+				    Csv = Csv.Document(Unpacked, [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Compound", type text}, {"Compound Order", Int64.Type}, {"Tyre Type", type text}}, "en-US")
+				in
+				    Typed

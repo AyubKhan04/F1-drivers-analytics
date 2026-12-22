@@ -1,23 +1,17 @@
-from pymongo import MongoClient
 import pandas as pd
 import streamlit as st
 import seaborn as sns
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 
+from f1_data import SOURCES, load_drivers
+
 # Streamlit app configuration
 st.set_page_config(page_title="F1 Drivers Data Analytics", layout="wide")
 st.title("🏎️ F1 Drivers Data Analytics Dashboard")
 
-# Connect to MongoDB
-client = MongoClient("mongodb://localhost:27017/")  
-db = client["mydatabase"]  # Replace 'mydatabase' with your database name
-collection = db["mycollection"]  # Replace 'mycollection' with your collection name
-
-# Fetch data from MongoDB
-data = list(collection.find())
-df = pd.DataFrame(data)
-df.drop(columns=["_id"], inplace=True, errors="ignore")
+# Load data
+df = load_drivers()
 
 # Sidebar - Filters
 st.sidebar.header("Filters")
@@ -40,10 +34,14 @@ points_filter = st.sidebar.slider(
 
 # Apply filters
 filtered_df = df[df["Nationality"].isin(nationality_filter)]
-filtered_df = filtered_df[filtered_df["Seasons"].apply(lambda seasons: any(season_filter[0] <= year <= season_filter[1] for year in seasons))]
+filtered_df = filtered_df[filtered_df["Seasons"].apply(lambda seasons: any(season_filter[0] <= year <= season_filter[1] for year in seasons)).astype(bool)]
 filtered_df = filtered_df[filtered_df["Points_Per_Entry"] >= points_filter]
 if championship_filter:
     filtered_df = filtered_df[filtered_df["Championships"] > 0]
+
+if filtered_df.empty:
+    st.warning("No drivers match these filters.")
+    st.stop()
 
 # Display filtered dataset
 st.header("📊 Filtered Dataset")
@@ -75,13 +73,14 @@ st.pyplot(fig)
 # Visualization 2: Points Distribution
 st.subheader("🎯 Points Distribution")
 fig, ax = plt.subplots(figsize=(12, 6))
-sns.histplot(filtered_df["Points_Per_Entry"], kde=True, ax=ax, color="blue", bins=20)
+sns.histplot(filtered_df["Points_Per_Entry"], kde=filtered_df["Points_Per_Entry"].nunique() > 1, ax=ax, color="blue", bins=20)
 ax.set_title("Distribution of Points Per Entry", fontsize=16)
 ax.set_xlabel("Points Per Entry", fontsize=12)
 st.pyplot(fig)
 
 # Visualization 3: Championships vs. Years Active
 st.subheader("📌 Championships vs. Years Active")
+st.caption("Colour shows nationality and size shows points per entry. Choose 10 or fewer nationalities to see the legend.")
 fig, ax = plt.subplots(figsize=(12, 6))
 sns.scatterplot(
     data=filtered_df, 
@@ -91,22 +90,23 @@ sns.scatterplot(
     size="Points_Per_Entry", 
     sizes=(50, 500), 
     ax=ax, 
-    palette="viridis"
+    palette="viridis",
+    legend="brief" if filtered_df["Nationality"].nunique() <= 10 else False,
 )
 ax.set_title("Championships vs. Years Active", fontsize=16)
 ax.set_xlabel("Years Active", fontsize=12)
 ax.set_ylabel("Championships", fontsize=12)
 st.pyplot(fig)
 
-# Visualization 4: Championships Over Time
-st.subheader("📅 Championships Over Time")
-df["Seasons_Years"] = df["Seasons"].apply(lambda x: [int(year) for year in x])
-df_exploded = df.explode("Seasons_Years")
-championships_by_year = df_exploded.groupby("Seasons_Years")["Championships"].sum()
+# Visualization 4: Career titles held by each season's drivers
+st.subheader("📅 Career Titles on the Grid")
+st.caption("Career championships of all drivers who raced in each season, including titles won in other years.")
+df_exploded = filtered_df.explode("Seasons")
+championships_by_year = df_exploded.groupby("Seasons")["Championships"].sum()
 
 fig, ax = plt.subplots(figsize=(12, 6))
 championships_by_year.plot(ax=ax, marker="o", color="crimson")
-ax.set_title("Championships Over the Years", fontsize=16)
+ax.set_title("Career Titles of Drivers Racing in Each Season", fontsize=16)
 ax.set_ylabel("Championships", fontsize=12)
 ax.set_xlabel("Year", fontsize=12)
 st.pyplot(fig)
@@ -121,6 +121,9 @@ with col5:
 with col6:
     st.write("### Nationality Analysis")
     nationality_counts = filtered_df["Nationality"].value_counts()
+    if len(nationality_counts) > 9:
+        other = pd.Series({"Other": nationality_counts.iloc[8:].sum()})
+        nationality_counts = pd.concat([nationality_counts.iloc[:8], other])
     fig, ax = plt.subplots(figsize=(6, 6))
     nationality_counts.plot.pie(ax=ax, autopct="%.2f%%", colors=sns.color_palette("pastel"))
     ax.set_ylabel("")
@@ -135,5 +138,6 @@ st.write(driver_data)
 
 # Footer
 st.markdown("---")
-st.markdown("**📊 Powered by MongoDB, Pandas, and Streamlit**")
+st.markdown("**📊 Powered by Pandas and Streamlit**")
+st.caption(SOURCES)
 st.markdown("_Designed with 💡 for F1 Enthusiasts_")

@@ -1,0 +1,63 @@
+relationship cd7ec995-5d2a-5b55-a911-0357cb9407b2
+	fromColumn: Race.Year
+	toColumn: Season.Year
+
+relationship 099e8b35-3c49-5a8f-9983-e95fb7d61b28
+	fromColumn: Results.RaceID
+	toColumn: Race.RaceID
+
+relationship cce2acd2-4f43-5ded-8ee1-f005f139c9bd
+	fromColumn: Results.DriverID
+	toColumn: Driver.DriverID
+
+relationship 776ea0aa-9c75-5d07-968a-e317dac135fd
+	fromColumn: Results.ConstructorID
+	toColumn: Constructor.ConstructorID
+
+relationship 7e9bc89b-77d8-56d3-9e70-466fdfa27fa7
+	fromColumn: 'Driver Season'.Year
+	toColumn: Season.Year
+
+relationship 89ef103c-b5d6-5120-b70d-57eb3f4b4271
+	fromColumn: 'Driver Season'.DriverID
+	toColumn: Driver.DriverID
+
+relationship 1e7a09e6-2b12-54e9-8b0e-211f2088db1e
+	fromColumn: 'Constructor Season'.Year
+	toColumn: Season.Year
+
+relationship 8dfcab3b-2cde-5eb0-a4d9-d87542667711
+	fromColumn: 'Constructor Season'.ConstructorID
+	toColumn: Constructor.ConstructorID
+
+relationship f36b10a2-ffa9-5819-a4e4-adab8008320c
+	fromColumn: 'Round Standings'.RaceID
+	toColumn: Race.RaceID
+
+relationship 9fc6437f-ba93-5779-a628-dc81c5187438
+	fromColumn: 'Round Standings'.DriverID
+	toColumn: Driver.DriverID
+
+relationship a906b9d8-64d8-595e-a859-37f02c0d6dd7
+	fromColumn: Stints.RaceID
+	toColumn: Race.RaceID
+
+relationship 212077b4-f231-5d93-aa37-9e3f11e1f7c8
+	fromColumn: Stints.DriverID
+	toColumn: Driver.DriverID
+
+relationship 6d57c967-5240-5202-bca9-44d3ca099353
+	fromColumn: Stints.ConstructorID
+	toColumn: Constructor.ConstructorID
+
+relationship a0b0edde-0606-513f-a9be-f7050d0bb683
+	fromColumn: Stints.Compound
+	toColumn: Compound.Compound
+
+relationship 9049189c-6f6c-53fc-8075-ce38aa721459
+	fromColumn: 'Tyre Age'.RaceID
+	toColumn: Race.RaceID
+
+relationship 436c61be-306b-5f25-aa04-b9f4b52a4704
+	fromColumn: 'Tyre Age'.Compound
+	toColumn: Compound.Compound

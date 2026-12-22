@@ -1,0 +1,41 @@
+table Constructor
+	lineageTag: 33be5481-b96f-5f30-aff6-c1f4dc3707fd
+
+	column ConstructorID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3932e508-b74d-5481-9e79-dc1d3593e46a
+		summarizeBy: none
+		sourceColumn: ConstructorID
+
+		annotation SummarizationSetBy = User
+
+	column Constructor
+		dataType: string
+		lineageTag: 35e0ad8f-8f94-53e2-976c-218721e9dab1
+		summarizeBy: none
+		sourceColumn: Constructor
+
+		annotation SummarizationSetBy = User
+
+	column 'Constructor Country'
+		dataType: string
+		lineageTag: 151bc0fb-3f89-5440-a092-8d2d56d37eb7
+		summarizeBy: none
+		sourceColumn: Constructor Country
+
+		annotation SummarizationSetBy = User
+
+	partition Constructor = m
+		mode: import
+		source =
+				let
+				    Packed = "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",
+				    Unpacked = Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.Deflate),
+				    Csv = Csv.Document(Unpacked, [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"ConstructorID", Int64.Type}, {"Constructor", type text}, {"Constructor Country", type text}}, "en-US")
+				in
+				    Typed
