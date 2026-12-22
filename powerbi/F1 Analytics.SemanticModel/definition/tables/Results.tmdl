@@ -131,6 +131,48 @@ table Results
 			)
 		lineageTag: 55c8e905-f6da-5eb2-b60f-030b7c53d272
 
+	/// Grands Prix in the season shown
+	measure 'Season Races' =
+			VAR SeasonShown = MAX(Season[Year])
+			RETURN
+			    CALCULATE(
+			        [Races],
+			        Season[Year] = SeasonShown
+			    )
+		formatString: #,0
+		lineageTag: 81fd9dce-518b-5ace-9a77-b2b52848606b
+
+	/// Drivers with a win in the season shown
+	measure 'Season Winners' =
+			VAR SeasonShown = MAX(Season[Year])
+			RETURN
+			    CALCULATE(
+			        [Different Winners],
+			        Season[Year] = SeasonShown
+			    )
+		formatString: #,0
+		lineageTag: adfe1c80-5526-5db4-ac5b-8a7f1de23c8d
+
+	/// Winning driver, for races in the season shown
+	measure 'Season Race Winner' =
+			VAR SeasonShown = MAX(Season[Year])
+			RETURN
+			    CALCULATE(
+			        [Race Winner],
+			        Season[Year] = SeasonShown
+			    )
+		lineageTag: 6852be7e-5211-5791-8b9e-806e6ef8a065
+
+	/// Driver on pole, for races in the season shown
+	measure 'Season Pole Sitter' =
+			VAR SeasonShown = MAX(Season[Year])
+			RETURN
+			    CALCULATE(
+			        [Pole Sitter],
+			        Season[Year] = SeasonShown
+			    )
+		lineageTag: 19d7be71-064c-596a-816c-fd9c0cc039c5
+
 	/// Race shown on the detail page
 	measure 'Selected Race' = SELECTEDVALUE(Race[Race], "Several races")
 		lineageTag: 471d9cf6-26d4-55e9-a379-43d8e4b71a3b

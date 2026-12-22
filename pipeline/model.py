@@ -57,6 +57,19 @@ RELATIONSHIPS = [
 
 WHOLE, ONE, TWO, THREE, PCT, SIGNED = "#,0", "0.0", "0.00", "0.000", "0.0%", "+0;-0;0"
 
+
+
+def in_season(dax):
+    """Work a measure out for one season: the one picked, or the latest when several are in view."""
+    inner = dax.replace("\n", "\n        ")
+    return f"""VAR SeasonShown = MAX(Season[Year])
+RETURN
+    CALCULATE(
+        {inner},
+        Season[Year] = SeasonShown
+    )"""
+
+
 # table -> [(measure, format, DAX, description)]
 MEASURES = {
     "Results": [
@@ -97,6 +110,10 @@ MEASURES = {
     FILTER(VALUES(Driver[Driver]), [Poles] > 0),
     Driver[Driver], ", ", Driver[Driver]
 )""", "Driver on pole"),
+        ("Season Races", WHOLE, in_season("[Races]"), "Grands Prix in the season shown"),
+        ("Season Winners", WHOLE, in_season("[Different Winners]"), "Drivers with a win in the season shown"),
+        ("Season Race Winner", None, in_season("[Race Winner]"), "Winning driver, for races in the season shown"),
+        ("Season Pole Sitter", None, in_season("[Pole Sitter]"), "Driver on pole, for races in the season shown"),
         ("Selected Race", None, 'SELECTEDVALUE(Race[Race], "Several races")', "Race shown on the detail page"),
         ("Selected Rate", PCT, """SWITCH(
     SELECTEDVALUE(Metric[Metric], "Win rate"),
@@ -121,30 +138,29 @@ RETURN
 RETURN
     IF(TitleCount > 0, TitleCount)""", "World championships, blank for none"),
         ("Championship Points", "#,0.##", "SUM('Driver Season'[Points])", "Points counted for the title"),
-        ("Champion", None, """CONCATENATEX(
+        ("Season Shown", "0", "MAX(Season[Year])", "The season picked, or the latest one when several are in view"),
+        ("Champion", None, in_season("""CONCATENATEX(
     FILTER(VALUES(Driver[Driver]), [Titles] > 0),
     Driver[Driver], ", ", Driver[Driver]
-)""", "World champion"),
-        ("Title Margin", "0.##", """CALCULATE([Championship Points], 'Driver Season'[Position] = 1)
-    - CALCULATE([Championship Points], 'Driver Season'[Position] = 2)""", "Points between first and second"),
-        ("Top 10 Points", "#,0.##", """IF(
-    HASONEVALUE(Season[Year]) && MIN('Driver Season'[Position]) <= 10,
-    [Championship Points]
-)""", "Season points for the top ten in the championship"),
+)"""), "World champion of the season shown"),
+        ("Title Margin", "0.##", in_season("""CALCULATE([Championship Points], 'Driver Season'[Position] = 1)
+    - CALCULATE([Championship Points], 'Driver Season'[Position] = 2)"""),
+         "Points between first and second in the season shown"),
+        ("Top 10 Points", "#,0.##", in_season("IF(MIN('Driver Season'[Position]) <= 10, [Championship Points])"),
+         "Points for the top ten in the season shown"),
         ("Different Champions", WHOLE,
          "CALCULATE(DISTINCTCOUNT('Driver Season'[DriverID]), 'Driver Season'[IsChampion] = 1)",
          "Drivers with at least one title"),
     ],
     "Constructor Season": [
-        ("Constructor Points", "#,0.##", "SUM('Constructor Season'[Points])", "Constructors' championship points"),
+        ("Constructor Points", "#,0.##", in_season("SUM('Constructor Season'[Points])"),
+         "Constructors' championship points in the season shown"),
     ],
     "Round Standings": [
-        ("Title Race Points", "#,0.##", """VAR SeasonPosition = MIN('Driver Season'[Position])
-RETURN
-    IF(
-        HASONEVALUE(Season[Year]) && NOT ISBLANK(SeasonPosition) && SeasonPosition <= 5,
-        SUM('Round Standings'[Points])
-    )""", "Points after each round for the season's top five"),
+        ("Title Race Points", "#,0.##", in_season("""IF(
+    NOT ISBLANK(MIN('Driver Season'[Position])) && MIN('Driver Season'[Position]) <= 5,
+    SUM('Round Standings'[Points])
+)"""), "Points after each round for the top five in the season shown"),
     ],
     "Stints": [
         ("Stint Count", WHOLE, "COUNTROWS(Stints)", "Tyre stints"),

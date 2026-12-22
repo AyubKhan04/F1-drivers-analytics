@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "race_tyres",
   "position": {
-    "x": 832,
+    "x": 662,
     "y": 174,
     "z": 6000,
-    "width": 428,
+    "width": 598,
     "height": 532,
     "tabOrder": 6000
   },
@@ -99,17 +99,18 @@
                   "Value": "false"
                 }
               }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
+            },
+            "preferredCategoryWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "20D"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "45L"
                 }
               }
             }

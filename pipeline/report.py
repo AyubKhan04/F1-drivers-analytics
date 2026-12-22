@@ -99,19 +99,20 @@ def heading(name, title, subtitle):
                   objects={"general": [{"properties": {"paragraphs": paragraphs}}]}, alt=title)
 
 
-def slicer(name, field, x, w, value=None, single=False):
+def slicer(name, field, x, w, value=None, single=False, sort=None):
+    """With single, one value is always picked: Power BI falls back to the first in the list."""
     objects = {"data": props(mode=lit("Dropdown")),
                "header": props(show=lit(True), text=lit(field[3] or field[2])),
-               "selection": props(singleSelect=lit(single))}
+               "selection": props(strictSingleSelect=lit(single))}
     if value is not None:
         objects["general"] = props(filter={"filter": in_filter(field, value)})
-    return visual(name, "slicer", (x, 12, w, 60), {"Values": [field]}, objects=objects,
-                  alt=f"Filter by {field[3] or field[2]}")
+    return visual(name, "slicer", (x, 8, w, 68), {"Values": [field]}, sort=(field, sort) if sort else None,
+                  objects=objects, alt=f"Filter by {field[3] or field[2]}")
 
 
 def cards(prefix, fields, y=84, h=78):
     gap, width = 12, (1240 - 12 * (len(fields) - 1)) / len(fields)
-    objects = {"labels": props(fontSize=lit(20), color=colour(INK)),
+    objects = {"labels": props(fontSize=lit(18), color=colour(INK), labelDisplayUnits=lit(1)),
                "categoryLabels": props(show=lit(True), fontSize=lit(10), color=colour(MUTED))}
     return [visual(f"{prefix}_card{i + 1}", "card", (round(20 + i * (width + gap)), y, round(width), h),
                    {"Values": [f]}, objects=objects, alt=f[3] or f[2]) for i, f in enumerate(fields)]
@@ -132,7 +133,23 @@ def axes(x=None, y=None, **extra):
             "valueAxis": props(showAxisTitle=lit(bool(y)), **({"titleText": lit(y)} if y else {})), **extra}
 
 
-LABELS = {"labels": props(show=lit(True))}
+def bars(**extra):
+    """Horizontal bars: thin rows so more fit without scrolling, and room for full driver names."""
+    return {"categoryAxis": props(showAxisTitle=lit(False), preferredCategoryWidth=lit(20),
+                                  maxMarginFactor={"expr": {"Literal": {"Value": "45L"}}}), **extra}
+
+
+def scatter_axes(x, y, y_end=None):
+    """Start the value axis at zero (and end it at y_end) so bubbles are not cut off at the edge."""
+    out = axes(x, y)
+    out["valueAxis"][0]["properties"]["start"] = lit(0)
+    if y_end:
+        out["valueAxis"][0]["properties"]["end"] = lit(y_end)
+    return out
+
+
+# Labels carry exact values (display units 1 = none), so the value axis is hidden.
+LABELS = {"labels": props(show=lit(True), labelDisplayUnits=lit(1)), "valueAxis": props(show=lit(False))}
 PLAIN_TABLE = {"total": props(totals=lit(False))}
 
 YEAR, DECADE = col("Season", "Year"), col("Season", "Decade")
@@ -146,25 +163,25 @@ def pages():
     r = lambda name, label=None: mea("Results", name, label)
     s = lambda name, label=None: mea("Stints", name, label)
     season = [
-        heading("season_title", "Season overview", "Who won, and how the championship was decided"),
-        slicer("season_year", YEAR, 1080, 180, 2026, single=True),
-        *cards("season", [mea("Driver Season", "Champion"), mea("Driver Season", "Title Margin", "Title margin (points)"),
-                          r("Races"), r("Different Winners", "Different winners")]),
+        heading("season_title", "Season overview", "Who won, and how the title was decided. Right-click a race to drill through to its detail"),
+        slicer("season_year", YEAR, 1080, 180, 2026, single=True, sort="Descending"),
+        *cards("season", [mea("Driver Season", "Season Shown", "Season"), mea("Driver Season", "Champion"), mea("Driver Season", "Title Margin", "Title margin (points)"),
+                          r("Season Races", "Races"), r("Season Winners", "Different winners")]),
         visual("season_points", "clusteredBarChart", (20, 174, 400, 260),
                {"Category": [DRIVER], "Y": [mea("Driver Season", "Top 10 Points", "Points")]},
                "Championship points, top 10 drivers", (mea("Driver Season", "Top 10 Points"), "Descending"),
-               axes(**LABELS)),
+               bars(**LABELS)),
         visual("season_teams", "clusteredBarChart", (20, 446, 400, 260),
                {"Category": [TEAM], "Y": [mea("Constructor Season", "Constructor Points", "Points")]},
                "Constructors' championship points",
-               (mea("Constructor Season", "Constructor Points"), "Descending"), axes(**LABELS)),
+               (mea("Constructor Season", "Constructor Points"), "Descending"), bars(**LABELS)),
         visual("season_race", "lineChart", (432, 174, 420, 532),
                {"Category": [col("Race", "Round")], "Series": [DRIVER],
                 "Y": [mea("Round Standings", "Title Race Points", "Points")]},
                "Points after each round, top five", (col("Race", "Round"), "Ascending"), axes("Round", "Points")),
         visual("season_rounds", "tableEx", (864, 174, 396, 532),
-               {"Values": [RACE, r("Pole Sitter", "Pole"), r("Race Winner", "Winner")]},
-               "Pole and winner by race (right-click to drill through)", (RACE, "Ascending"), PLAIN_TABLE),
+               {"Values": [RACE, r("Season Pole Sitter", "Pole"), r("Season Race Winner", "Winner")]},
+               "Pole and winner by race", (RACE, "Ascending"), PLAIN_TABLE),
     ]
     careers = [
         heading("careers_title", "Driver careers", "Rates per start, for drivers with at least 30 starts in view"),
@@ -175,15 +192,15 @@ def pages():
                            mea("Driver Season", "Different Champions", "World champions")]),
         visual("careers_rate", "clusteredBarChart", (20, 174, 400, 532),
                {"Category": [DRIVER], "Y": [r("Top 15 Rate", "Rate")]}, "Selected rate, top 15 drivers",
-               (r("Top 15 Rate"), "Descending"), axes(**LABELS)),
+               (r("Top 15 Rate"), "Descending"), bars(**LABELS)),
         visual("careers_titles", "clusteredBarChart", (432, 174, 408, 260),
                {"Category": [col("Driver", "Nationality"), DRIVER], "Y": [mea("Driver Season", "Titles")]},
                "Titles by nationality (drill down for drivers)", (mea("Driver Season", "Titles"), "Descending"),
-               axes(**LABELS)),
+               bars(**LABELS)),
         visual("careers_scatter", "scatterChart", (852, 174, 408, 260),
                {"Category": [DRIVER], "X": [r("Seasons Raced", "Seasons")], "Y": [mea("Driver Season", "Titles")],
                 "Size": [r("Wins")]}, "World champions: titles against seasons raced, sized by wins",
-               objects=axes("Seasons raced", "Titles")),
+               objects=scatter_axes("Seasons raced", "Titles", 8)),
         visual("careers_table", "tableEx", (432, 446, 828, 260),
                {"Values": [DRIVER, col("Driver", "Nationality"), r("Seasons Raced", "Seasons"), r("Starts"), r("Wins"),
                            r("Podiums"), r("Poles"), mea("Driver Season", "Titles"), r("Win Rate", "Win rate"),
@@ -198,7 +215,7 @@ def pages():
                          r("Retirement Rate", "Retirement rate")]),
         visual("poles_top", "clusteredBarChart", (20, 174, 400, 260),
                {"Category": [DRIVER], "Y": [r("Top 10 Poles", "Poles")]}, "Most poles, top 10 drivers",
-               (r("Top 10 Poles"), "Descending"), axes(**LABELS)),
+               (r("Top 10 Poles"), "Descending"), bars(**LABELS)),
         visual("poles_trend", "clusteredColumnChart", (432, 174, 828, 260),
                {"Category": [DECADE, YEAR], "Y": [r("Pole Conversion", "Pole conversion")]},
                "Poles turned into wins, all decades (drill down for years)", (DECADE, "Ascending"), axes(**LABELS)),
@@ -209,13 +226,13 @@ def pages():
                {"Category": [DRIVER], "X": [r("Average Grid (30+ Starts)", "Average grid")],
                 "Y": [r("Average Finish (30+ Starts)", "Average finish")], "Size": [r("Wins")]},
                "Average grid against average finish, sized by wins",
-               objects=axes("Average grid", "Average finish")),
+               objects=scatter_axes("Average grid", "Average finish")),
     ]
     tyres = [
         heading("tyres_title", "Tyres and stints", "Race stints since 2019. Degradation covers dry tyres only"),
         slicer("tyres_driver", DRIVER, 700, 180),
         slicer("tyres_gp", GP, 890, 180),
-        slicer("tyres_year", YEAR, 1080, 180, 2026),
+        slicer("tyres_year", YEAR, 1080, 180, 2026, sort="Descending"),
         *cards("tyres", [s("Stint Count", "Stints"), s("Average Stint Length", "Average stint (laps)"),
                          s("Tyre Degradation", "Degradation (s per lap)"),
                          s("Average Track Temp", "Average track temp (°C)")]),
@@ -246,14 +263,14 @@ def pages():
                 "Right-click a race on the Season page and drill through, or change it in the Filters pane"),
         *cards("race", [r("Selected Race", "Race"), r("Race Winner", "Winner"), r("Pole Sitter", "Pole"),
                         s("Average Track Temp", "Average track temp (°C)")]),
-        visual("race_results", "tableEx", (20, 174, 800, 532),
+        visual("race_results", "tableEx", (20, 174, 630, 532),
                {"Values": [col("Results", "Race Order", "Order"), DRIVER, TEAM, col("Results", "Result"),
                            r("Grid Position", "Grid"), r("Places Gained", "Gained"), r("Total Race Points", "Points"),
                            s("Tyre Strategy", "Tyres (laps)")]},
                "Classification and tyre strategy", (col("Results", "Race Order"), "Ascending"), PLAIN_TABLE),
-        visual("race_tyres", "barChart", (832, 174, 428, 532),
+        visual("race_tyres", "barChart", (662, 174, 598, 532),
                {"Category": [DRIVER], "Series": [COMPOUND], "Y": [s("Tyre Laps", "Laps")]},
-               "Laps by compound", (s("Tyre Laps"), "Descending"), axes(dataPoint=by_compound())),
+               "Laps by compound", (s("Tyre Laps"), "Descending"), bars(dataPoint=by_compound())),
     ]
     all_years = [{"source": "tyres_year", "target": "tyres_share", "type": "NoFilter"}]
     all_decades = [{"source": "poles_decade", "target": "poles_trend", "type": "NoFilter"}]

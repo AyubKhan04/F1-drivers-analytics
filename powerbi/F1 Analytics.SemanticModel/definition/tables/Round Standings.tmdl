@@ -1,13 +1,16 @@
 table 'Round Standings'
 	lineageTag: 6abe885e-5f1d-52f9-85c8-b3d59343d563
 
-	/// Points after each round for the season's top five
+	/// Points after each round for the top five in the season shown
 	measure 'Title Race Points' =
-			VAR SeasonPosition = MIN('Driver Season'[Position])
+			VAR SeasonShown = MAX(Season[Year])
 			RETURN
-			    IF(
-			        HASONEVALUE(Season[Year]) && NOT ISBLANK(SeasonPosition) && SeasonPosition <= 5,
-			        SUM('Round Standings'[Points])
+			    CALCULATE(
+			        IF(
+			            NOT ISBLANK(MIN('Driver Season'[Position])) && MIN('Driver Season'[Position]) <= 5,
+			            SUM('Round Standings'[Points])
+			        ),
+			        Season[Year] = SeasonShown
 			    )
 		formatString: #,0.##
 		lineageTag: 88d8fe8e-75f6-50a5-8653-62041088c81c

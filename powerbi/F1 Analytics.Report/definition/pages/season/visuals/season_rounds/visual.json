@@ -4,10 +4,10 @@
   "position": {
     "x": 864,
     "y": 174,
-    "z": 9000,
+    "z": 10000,
     "width": 396,
     "height": 532,
-    "tabOrder": 9000
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "tableEx",
@@ -37,11 +37,11 @@
                       "Entity": "Results"
                     }
                   },
-                  "Property": "Pole Sitter"
+                  "Property": "Season Pole Sitter"
                 }
               },
-              "queryRef": "Results.Pole Sitter",
-              "nativeQueryRef": "Pole Sitter",
+              "queryRef": "Results.Season Pole Sitter",
+              "nativeQueryRef": "Season Pole Sitter",
               "displayName": "Pole"
             },
             {
@@ -52,11 +52,11 @@
                       "Entity": "Results"
                     }
                   },
-                  "Property": "Race Winner"
+                  "Property": "Season Race Winner"
                 }
               },
-              "queryRef": "Results.Race Winner",
-              "nativeQueryRef": "Race Winner",
+              "queryRef": "Results.Season Race Winner",
+              "nativeQueryRef": "Season Race Winner",
               "displayName": "Winner"
             }
           ]
@@ -110,7 +110,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pole and winner by race (right-click to drill through)'"
+                  "Value": "'Pole and winner by race'"
                 }
               }
             }
@@ -123,7 +123,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pole and winner by race (right-click to drill through)'"
+                  "Value": "'Pole and winner by race'"
                 }
               }
             }

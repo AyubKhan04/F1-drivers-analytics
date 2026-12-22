@@ -95,7 +95,7 @@ python pipeline/build_powerbi.py
 
 The last step replaces the report and model folders in `powerbi/`, including any changes made in Power BI Desktop.
 
-The model has 12 tables, 16 relationships and 45 DAX measures. Starts, wins, podiums, poles and titles for every driver match the career totals published by F1DB.
+The model has 12 tables, 16 relationships and 50 DAX measures. Starts, wins, podiums, poles and titles for every driver match the career totals published by F1DB.
 
 ### Automatic updates
 

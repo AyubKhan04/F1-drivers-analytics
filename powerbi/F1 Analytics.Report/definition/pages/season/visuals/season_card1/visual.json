@@ -5,7 +5,7 @@
     "x": 20,
     "y": 84,
     "z": 2000,
-    "width": 301,
+    "width": 238,
     "height": 78,
     "tabOrder": 2000
   },
@@ -23,11 +23,12 @@
                       "Entity": "Driver Season"
                     }
                   },
-                  "Property": "Champion"
+                  "Property": "Season Shown"
                 }
               },
-              "queryRef": "Driver Season.Champion",
-              "nativeQueryRef": "Champion"
+              "queryRef": "Driver Season.Season Shown",
+              "nativeQueryRef": "Season Shown",
+              "displayName": "Season"
             }
           ]
         }
@@ -40,7 +41,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "18D"
                 }
               }
             },
@@ -52,6 +53,13 @@
                       "Value": "'#191919'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -110,7 +118,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Champion'"
+                  "Value": "'Season'"
                 }
               }
             }

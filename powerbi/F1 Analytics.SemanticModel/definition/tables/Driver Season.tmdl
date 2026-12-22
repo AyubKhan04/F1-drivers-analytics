@@ -14,27 +14,44 @@ table 'Driver Season'
 		formatString: #,0.##
 		lineageTag: ff383e8d-b7f2-59b5-9a65-534f5384e022
 
-	/// World champion
+	/// The season picked, or the latest one when several are in view
+	measure 'Season Shown' = MAX(Season[Year])
+		formatString: 0
+		lineageTag: 8c57b256-e08c-5244-afaf-32a3f356d7e2
+
+	/// World champion of the season shown
 	measure Champion =
-			CONCATENATEX(
-			    FILTER(VALUES(Driver[Driver]), [Titles] > 0),
-			    Driver[Driver], ", ", Driver[Driver]
-			)
+			VAR SeasonShown = MAX(Season[Year])
+			RETURN
+			    CALCULATE(
+			        CONCATENATEX(
+			            FILTER(VALUES(Driver[Driver]), [Titles] > 0),
+			            Driver[Driver], ", ", Driver[Driver]
+			        ),
+			        Season[Year] = SeasonShown
+			    )
 		lineageTag: f93a4fc3-1109-5ae8-8072-a0400d678b47
 
-	/// Points between first and second
+	/// Points between first and second in the season shown
 	measure 'Title Margin' =
-			CALCULATE([Championship Points], 'Driver Season'[Position] = 1)
-			    - CALCULATE([Championship Points], 'Driver Season'[Position] = 2)
+			VAR SeasonShown = MAX(Season[Year])
+			RETURN
+			    CALCULATE(
+			        CALCULATE([Championship Points], 'Driver Season'[Position] = 1)
+			            - CALCULATE([Championship Points], 'Driver Season'[Position] = 2),
+			        Season[Year] = SeasonShown
+			    )
 		formatString: 0.##
 		lineageTag: 517bc0ba-ef98-559b-b1e4-67e9b472e1d9
 
-	/// Season points for the top ten in the championship
+	/// Points for the top ten in the season shown
 	measure 'Top 10 Points' =
-			IF(
-			    HASONEVALUE(Season[Year]) && MIN('Driver Season'[Position]) <= 10,
-			    [Championship Points]
-			)
+			VAR SeasonShown = MAX(Season[Year])
+			RETURN
+			    CALCULATE(
+			        IF(MIN('Driver Season'[Position]) <= 10, [Championship Points]),
+			        Season[Year] = SeasonShown
+			    )
 		formatString: #,0.##
 		lineageTag: 3c1bd4c0-3ca2-520c-838e-6c538cb04a8a
 

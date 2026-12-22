@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "season_card2",
   "position": {
-    "x": 333,
+    "x": 270,
     "y": 84,
     "z": 3000,
-    "width": 301,
+    "width": 238,
     "height": 78,
     "tabOrder": 3000
   },
@@ -23,12 +23,11 @@
                       "Entity": "Driver Season"
                     }
                   },
-                  "Property": "Title Margin"
+                  "Property": "Champion"
                 }
               },
-              "queryRef": "Driver Season.Title Margin",
-              "nativeQueryRef": "Title Margin",
-              "displayName": "Title margin (points)"
+              "queryRef": "Driver Season.Champion",
+              "nativeQueryRef": "Champion"
             }
           ]
         }
@@ -41,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "18D"
                 }
               }
             },
@@ -53,6 +52,13 @@
                       "Value": "'#191919'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -111,7 +117,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Title margin (points)'"
+                  "Value": "'Champion'"
                 }
               }
             }

@@ -1,8 +1,14 @@
 table 'Constructor Season'
 	lineageTag: b8483998-a811-5b8d-a5e8-5cb39754239e
 
-	/// Constructors' championship points
-	measure 'Constructor Points' = SUM('Constructor Season'[Points])
+	/// Constructors' championship points in the season shown
+	measure 'Constructor Points' =
+			VAR SeasonShown = MAX(Season[Year])
+			RETURN
+			    CALCULATE(
+			        SUM('Constructor Season'[Points]),
+			        Season[Year] = SeasonShown
+			    )
 		formatString: #,0.##
 		lineageTag: 72257245-08ab-5557-ad8f-44bcf276961d
 

@@ -3,10 +3,10 @@
   "name": "tyres_year",
   "position": {
     "x": 1080,
-    "y": 12,
+    "y": 8,
     "z": 3000,
     "width": 180,
-    "height": 60,
+    "height": 68,
     "tabOrder": 3000
   },
   "visual": {
@@ -31,6 +31,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Season"
+                  }
+                },
+                "Property": "Year"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -70,7 +88,7 @@
       "selection": [
         {
           "properties": {
-            "singleSelect": {
+            "strictSingleSelect": {
               "expr": {
                 "Literal": {
                   "Value": "false"
